@@ -2,8 +2,8 @@ from characters.character import Character
 from characters.barbarian import Barbarian
 from characters.wizard import Wizard
 from enemies.enemy import Enemy
-from gears.armor import Armor
 from gears.weapon import Weapon
+from gears.armor import Armor
 from rooms.arena import Arena
 from random import randint
 from time import sleep
@@ -18,7 +18,7 @@ weapon_1 = Weapon('Faux', 10)
 weapon_2 = Weapon('Vrai', 10)
 
 # Generate two characters
-player_1 = Character('John', 100, weapon_1, armor_1, 5)
+player_1 = Wizard('John', 100, weapon_1, armor_1, 5, 80)
 player_2 = Character('Jane', 100, weapon_2, armor_2, 6)
 
 # Generate some enemies
