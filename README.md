@@ -6,7 +6,8 @@ utilisant les principes de la Programmation Orientée Objet (POO).
 Il est conçu pour modéliser des personnages, leurs équipements (armes et armures) et les interactions de combat au sein d'une arène.Le but principal est de comprendre et de pratiquer l'encapsulation, l'héritage et la gestion de l'état (HP, statut, etc.) entre différentes classes
 
 .📁 Structure des Fichiers
-Le projet est organisé en modules pour séparer clairement les responsabilités :.
+Le projet est organisé en modules pour séparer clairement les responsabilités :
+.
 ├── main.py                 # Point d'entrée du programme et scénario de test.
 ├── characters/
 │   ├── character.py        # Classe de base pour tous les personnages.
@@ -17,6 +18,7 @@ Le projet est organisé en modules pour séparer clairement les responsabilités
 │   └── armor.py            # Classe gérant les propriétés des armures (défense).
 └── rooms/
     └── arena.py            # Classe gérant la logique du combat entre deux personnages.
+
 
 🧩 Classes Principales
 
