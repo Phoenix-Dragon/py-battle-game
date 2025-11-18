@@ -7,7 +7,6 @@ class Wizard (Character):
         Character.__init__(name, hp, weapon, armor, speed)
         self.mana = mana
 
-    
     def attack(self, other):
         choice_attack = [ 1, 2, 'physique', 'magique']
         while choosen_attack not in choice_attack:
