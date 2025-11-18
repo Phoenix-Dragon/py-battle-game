@@ -2,8 +2,8 @@ from random import randint
 
 class Enemy :
 
-    def __init__(self, name_enemy, min_damage, max_damage):
-        self.name = name_enemy
+    def __init__(self, name, min_damage, max_damage):
+        self.name = name
         self.damage_min = min_damage
         self.damage_max = max_damage
 
