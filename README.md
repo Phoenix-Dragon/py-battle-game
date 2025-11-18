@@ -7,17 +7,17 @@ Il est conçu pour modéliser des personnages, leurs équipements (armes et armu
 
 .📁 Structure des Fichiers
 Le projet est organisé en modules pour séparer clairement les responsabilités :
-.
-├── main.py                 # Point d'entrée du programme et scénario de test.
-├── characters/
-│   ├── character.py        # Classe de base pour tous les personnages.
-│   ├── barbarian.py        # (Non implémenté, mais prévu) Classe fille héritant de Character.
-│   └── wizard.py           # (Non implémenté, mais prévu) Classe fille héritant de Character.
-├── gears/
-│   ├── weapon.py           # Classe gérant les propriétés des armes (dégâts).
-│   └── armor.py            # Classe gérant les propriétés des armures (défense).
-└── rooms/
-    └── arena.py            # Classe gérant la logique du combat entre deux personnages.
+.  
+├── main.py                 # Point d'entrée du programme et scénario de test.  
+├── characters/  
+│   ├── character.py        # Classe de base pour tous les personnages.  
+│   ├── barbarian.py        # (Non implémenté, mais prévu) Classe fille héritant de Character.  
+│   └── wizard.py           # (Non implémenté, mais prévu) Classe fille héritant de Character.  
+├── gears/  
+│   ├── weapon.py           # Classe gérant les propriétés des armes (dégâts).  
+│   └── armor.py            # Classe gérant les propriétés des armures (défense).   
+└── rooms/  
+    └── arena.py            # Classe gérant la logique du combat entre deux personnages.  
 
 
 🧩 Classes Principales
