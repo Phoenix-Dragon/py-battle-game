@@ -8,6 +8,7 @@ from rooms.arena import Arena
 from random import randint
 from time import sleep
 from sty import fg
+from game_menus.initial_menu import Initial_menu
 
 # Generate two armors
 armor_1 = Armor('Déicide', 50)
@@ -29,6 +30,9 @@ Enemy4 = Enemy("Sentinelle voilés", 10, 20)
 Enemy5 = Enemy("Juge des échos", 10, 20)
 Enemy6 = Enemy("Enchainé sombre", 10, 20)
 Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)
+
+menu = Initial_menu()
+menu.afficher()
 
 # Attack management
 player_1.attack(player_2)
