@@ -6,8 +6,9 @@ from gears.weapon import Weapon
 from gears.armor import Armor
 from rooms.arena import Arena
 from random import randint
-from time import sleep
+from time import sleep as pause
 from sty import fg
+from os import system  as clear
 
 # Generate two armors
 armor_1 = Armor('Déicide', 50)

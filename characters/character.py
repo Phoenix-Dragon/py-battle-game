@@ -1,6 +1,6 @@
 class Character :
 
-    def __init__ (self, name, hp, weapon, armor, speed):
+    def __init__ (self, name:str, hp:int, weapon:object, armor:object, speed:int):
         self.name = name
         self.hp = hp
         self.weapon = weapon
