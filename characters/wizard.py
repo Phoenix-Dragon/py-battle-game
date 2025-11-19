@@ -20,5 +20,3 @@ class Wizard (Character):
             elif choosen_attack == 'magique' or choosen_attack == '2':
                 print(f'Vous avez infligé {self.spell.damage} à {other.name}.')
                 return other.damage_taken(self, self.spell.damage)
- 
-        
