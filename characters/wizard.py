@@ -11,13 +11,14 @@ class Wizard (Character):
     def attack(self, other):
         choice_attack = [ '1', '2', 'physique', 'magique']
         choosen_attack = '0'
-        while choosen_attack not in choice_attack:
+        while choosen_attack not in choice_attack :
             print(f'Vous êtes un magicien, vous avez deux choix : physique [1] / magique [2]')
             choosen_attack = input(f'>>> ').lower
-            if choosen_attack == 'physique' or choosen_attack == 1:
+            if choosen_attack == 'physique' or choosen_attack == '1':
                 print(f'Vous avez infligé {self.weapon.damage} à {other.name}.')
-                return other.damage_taken(self)
-            else :
-                sending_damage = self.spell.damage
-                print(f'Vous avez infligé {sending_damage} à {other.name}.')
-                return other.damage_taken(self, sending_damage)
+                return other.damage_taken(self, self.weapon.damage)
+            elif choosen_attack == 'magique' or choosen_attack == '2':
+                print(f'Vous avez infligé {self.spell.damage} à {other.name}.')
+                return other.damage_taken(self, self.spell.damage)
+ 
+        
