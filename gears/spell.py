@@ -5,4 +5,3 @@ class Spell :
         self.damage = damage
         self.mana_cost = mana_cost
 
-    
