@@ -4,6 +4,7 @@ from characters.wizard import Wizard
 from enemies.enemy import Enemy
 from gears.weapon import Weapon
 from gears.armor import Armor
+from gears.spell import Spell
 from rooms.arena import Arena
 from random import randint
 from time import sleep as pause
@@ -11,15 +12,18 @@ from sty import fg
 from os import system  as clear
 
 # Generate two armors
-armor_1 = Armor('Déicide', 50)
-armor_2 = Armor('Démonicide', 50)
+armor_1 = Armor('Déicide', 50, 0)
+armor_2 = Armor('Démonicide', 50, 0)
 
 # Generate two weapons
-weapon_1 = Weapon('Faux', 10)
-weapon_2 = Weapon('Vrai', 10)
+weapon_1 = Weapon('Faux', 10, 0)
+weapon_2 = Weapon('Vrai', 10, 0)
+
+#Generate a spell 
+spell = Spell('Boule de feu', 50, 60)
 
 # Generate two characters
-player_1 = Wizard('John', 100, weapon_1, armor_1, 5, 80)
+player_1 = Wizard('John', 100, weapon_1, armor_1, spell, 5, 80)
 player_2 = Character('Jane', 100, weapon_2, armor_2, 6)
 
 # Generate some enemies
@@ -31,23 +35,5 @@ Enemy5 = Enemy("Juge des échos", 10, 20)
 Enemy6 = Enemy("Enchainé sombre", 10, 20)
 Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)
 
-# Attack management
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
-input('------------- Next ->')
-player_1.attack(player_2)
+battle_1 = Arena(player_1, player_2)
+battle_1.fight()

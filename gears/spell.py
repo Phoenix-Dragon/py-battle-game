@@ -4,3 +4,5 @@ class Spell :
         self.name = name
         self.damage = damage
         self.mana_cost = mana_cost
+
+    

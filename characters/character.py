@@ -9,9 +9,9 @@ class Character :
         self.is_alive = True
         self.status = 'normal'
     
-    def damage_taken(self, other): 
-        self.hp -= other.weapon.damage
-        print(f'{self.name} a subit {other.weapon.damage} de dégats')
+    def damage_taken(self, other, damage_send): 
+        self.hp -= damage_send
+        print(f'{self.name} a subit {damage_send} de dégats')
         print(f'{self.name} a maintenant {self.hp} PV')
     
     def attack(self, other):

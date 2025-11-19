@@ -5,4 +5,7 @@ class Arena :
         self.second_character = second_character
 
     def fight(self):
-        pass
+        # Attack management
+        while self.first_character.hp > 0 and self.second_character.hp > 0 :
+            if self.first_character.speed == self.second_character :
+                
