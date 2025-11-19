@@ -18,5 +18,3 @@ class Character :
     def attack(self, other):
         print(f'Vous avez infligé {self.weapon.damage} à {other.name}.')
         return other.damage_taken(self, self.weapon.damage)
-
-        
