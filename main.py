@@ -11,6 +11,9 @@ from time import sleep as pause
 from sty import fg
 from os import system  as clear
 
+first_character_class = '0'
+element = [['de lumière', 'de glace', 'de feu', 'de ténèbre'], ['de sang, ']]
+
 clear('cls')
 print(fg(255, 255, 255), f'Chargement')
 pause(1)
@@ -61,11 +64,14 @@ print(fg(177, 0, 191), f'Votre classe : ', end = " ")
 print(fg(0, 255, 0), f'>  Héro ', end = " ")
 print(fg(255, 0, 0), f'> Barbare ', end = " ")
 print(fg(0, 0, 255), f'> Mage ')
-first_character_class = '0'
+
 while first_character_class in ['hero', 'héro', 'barbare', 'mage']:
     print(fg(177, 0, 191), f'', end = '')
     first_character_class = input(" >>>  ").lower
 pause(1)
+if first_character_class in ['hero', 'héro'] :
+    print(fg(177, 0, 191),f'choisissez votre arme : > Épée > Lance  > Bouclier')
+    
 
 
 # creation character
