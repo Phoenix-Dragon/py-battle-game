@@ -14,7 +14,11 @@ class Character :
         self.hp -= damage_send
         print(f'{self.name} a subit {damage_send} de dégats')
         print(f'{self.name} a maintenant {self.hp} PV')
+        if self.hp <= 0 :
+            self.is_alive = False
     
     def attack(self, other):
         print(f'Vous avez infligé {self.weapon.damage} à {other.name}.')
         return other.damage_taken(self, self.weapon.damage)
+
+    

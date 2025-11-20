@@ -43,3 +43,7 @@ class Arena :
                 pause(2)
                 self.first_character.attack(self.second_character)
                 pause(2)
+        if self.first_character.is_alive == False :
+            print(f' Vous êtes mort')
+        elif self.second_character.is_alive == False :
+            print(f' Bravo ! Vous avez survécu. ')
