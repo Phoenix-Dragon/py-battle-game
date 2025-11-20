@@ -12,79 +12,93 @@ from sty import fg
 from os import system  as clear
 
 clear('cls')
-print('Chargement')
+print(fg(255, 255, 255), f'Chargement')
 pause(1)
-print('[----------] 0%')
+print(f'[----------] {randint(0, 5)} %')
 pause(1.5)
-print('[//--------] 20%')
+print(f'[//--------] {randint(15, 25)} %')
 pause(2)
-print('[/////-----] 55%')
+print(f'[/////-----] {randint(50, 60)} %')
 pause(5)
-print('[////////--] 80%')
+print(f'[////////--] {randint(75, 85)} %')
 pause(3)
-print('[//////////] 100%')
+print(f'[//////////] 100%')
 pause(2)
-print(fg(20, 148, 20), f" Bonjour nouveau joueur, ")
-pause(2)
-print(fg(20, 148, 20), f" Ceci est un votre jour de chance, vous avez été choisi pour participer ")
-pause(2)
-print(fg(20, 148, 20), f" au nouveau programme en réalité augmentée : Gearroyer. ")
-pause(2)
-print(fg(20, 148, 20), f" Ce programme a pour objectif de vous mettre à l'épreuve. ")
-pause(2)
-print(fg(20, 148, 20), f" Combat, défi, choix cornélien, tout est représenté pour vous placer dans une position difficile. ")
-input(' ')
-pause(3)
-print(fg(20, 148, 20), f" . ")
-pause(3)
-print(fg(20, 148, 20), f" . ")
-pause(3)
-print(fg(20, 148, 20), f" . ")
-pause(3)
-print(fg(177, 0, 191), f' La phase d\'enregistrement va maintenant commencer. ')
+print(fg(20, 148, 20), f"Bonjour nouveau joueur,")
 pause(1)
-print(fg(177, 0, 191), f' Votre pseudonyme : ')
+print(fg(20, 148, 20), f"Ceci est un votre jour de chance, vous avez été choisi pour participer")
+pause(1)
+print(fg(20, 148, 20), f"au nouveau programme en réalité augmentée : Gearroyer.")
+pause(1)
+print(fg(20, 148, 20), f"Ce programme a pour objectif de vous mettre à l'épreuve.")
+pause(1)
+print(fg(20, 148, 20), f"Combat, défi, choix cornélien, tout est représenté pour vous placer dans une position difficile.")
+input('---------------')
+pause(3)
+clear('cls')
+print(fg(20, 148, 20), f" . ")
+pause(1)
+clear('cls')
+pause(1)
+print(fg(20, 148, 20), f" . ")
+pause(1)
+clear('cls')
+pause(1)
+print(fg(20, 148, 20), f" . ")
+pause(1)
+clear('cls')
+pause(1)
+print(fg(177, 0, 191), f'La phase d\'enregistrement va maintenant commencer. ')
+pause(1)
+print(fg(177, 0, 191), f'Votre pseudonyme')
 first_character_name = input(" >>>  ")
 pause(2) 
-print(fg(177, 0, 191), f' Votre âge : ')
+print(fg(177, 0, 191), f'Votre âge')
 first_character_age = input(" >>>  ")
-print(fg(177, 0, 191), f' Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
-print(fg(177, 0, 191), f' Votre classe : ', end = " ")
-print(fg(0, 255, 0), f' >  Héro ', end = " ")
-print(fg(255, 0, 0), f' > Barbare ', end = " ")
-print(fg(0, 0, 255), f' > Mage ')
-first_character_class = input(" >>>  ").lower
+pause(2)
+print(fg(177, 0, 191), f'Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
+print(fg(177, 0, 191), f'Votre classe : ', end = " ")
+print(fg(0, 255, 0), f'>  Héro ', end = " ")
+print(fg(255, 0, 0), f'> Barbare ', end = " ")
+print(fg(0, 0, 255), f'> Mage ')
+first_character_class = '0'
+while first_character_class in ['hero', 'héro', 'barbare', 'mage']:
+    print(fg(177, 0, 191), f'', end = '')
+    first_character_class = input(" >>>  ").lower
+pause(1)
 
-if first_character_class == 'hero' or first_character_class == 'héro' :
+
+# creation character
+if first_character_class in ['hero', 'héro'] :
     player_1 = Character(first_character_name, 100, weapon_1, armor_1, speed)
 elif first_character_class == 'barbare' :
     player_1 = Barbarian(first_character_name, 100, weapon_1, armor_1, speed)
 elif first_character_class == 'mage' :
-    player_1 = Wizard(first_character_name, 100, weapon_1, armor_1, spell, 5, 80)
+    player_1 = Wizard(first_character_name, 100, weapon_1, armor_1, spell, 5, 100)
 
-# Generate two armors
-armor_1 = Armor('Déicide', 50, 0)
-armor_2 = Armor('Démonicide', 50, 0)
 
-# Generate two weapons
-weapon_1 = Weapon('Faux', 10, 0)
-weapon_2 = Weapon('Vrai', 10, 0)
+# # Generate armor
+# armor_1 = Armor('Déicide', 50, 0)
 
-#Generate a spell 
-spell = Spell('Boule de feu', 50, 60)
+# # Generate  weapon
+# weapon_1 = Weapon('Faux', 10, 0)
 
-# Generate two characters
-player_1 = Wizard('John', 100, weapon_1, armor_1, spell, 5, 80)
-player_2 = Character('Jane', 100, weapon_2, armor_2, 6)
+# #Generate a spell 
+# spell = Spell('Boule de feu', 50, 60)
 
-# Generate some enemies
-Enemy1 = Enemy("Marqués du sceau", 5, 10)
-Enemy2 = Enemy("Frappe-fidèle", 5, 10)
-Enemy3 = Enemy("Initié du gear", 5, 10)
-Enemy4 = Enemy("Sentinelle voilés", 10, 20)
-Enemy5 = Enemy("Juge des échos", 10, 20)
-Enemy6 = Enemy("Enchainé sombre", 10, 20)
-Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)
+# # Generate two characters
+# player_1 = Wizard('John', 100, weapon_1, armor_1, spell, 5, 80)
 
-battle_1 = Arena(player_1, player_2)
-battle_1.fight()
+# # Generate some enemies
+# Enemy1 = Enemy("Marqués du sceau", 5, 10)
+# Enemy2 = Enemy("Frappe-fidèle", 5, 10)
+# Enemy3 = Enemy("Initié du gear", 5, 10)
+# Enemy4 = Enemy("Sentinelle voilés", 10, 20)
+# Enemy5 = Enemy("Juge des échos", 10, 20)
+# Enemy6 = Enemy("Enchainé sombre", 10, 20)
+# Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)
+
+# battle_1 = Arena(player_1, player_2)
+# battle_1.fight()
+
+print(fg(255, 255, 255), f'')
