@@ -11,6 +11,57 @@ from time import sleep as pause
 from sty import fg
 from os import system  as clear
 
+clear('cls')
+print('Chargement')
+pause(1)
+print('[----------] 0%')
+pause(1.5)
+print('[//--------] 20%')
+pause(2)
+print('[/////-----] 55%')
+pause(5)
+print('[////////--] 80%')
+pause(3)
+print('[//////////] 100%')
+pause(2)
+print(fg(20, 148, 20), f" Bonjour nouveau joueur, ")
+pause(2)
+print(fg(20, 148, 20), f" Ceci est un votre jour de chance, vous avez été choisi pour participer ")
+pause(2)
+print(fg(20, 148, 20), f" au nouveau programme en réalité augmentée : Gearroyer. ")
+pause(2)
+print(fg(20, 148, 20), f" Ce programme a pour objectif de vous mettre à l'épreuve. ")
+pause(2)
+print(fg(20, 148, 20), f" Combat, défi, choix cornélien, tout est représenté pour vous placer dans une position difficile. ")
+input(' ')
+pause(3)
+print(fg(20, 148, 20), f" . ")
+pause(3)
+print(fg(20, 148, 20), f" . ")
+pause(3)
+print(fg(20, 148, 20), f" . ")
+pause(3)
+print(fg(177, 0, 191), f' La phase d\'enregistrement va maintenant commencer. ')
+pause(1)
+print(fg(177, 0, 191), f' Votre pseudonyme : ')
+first_character_name = input(" >>>  ")
+pause(2) 
+print(fg(177, 0, 191), f' Votre âge : ')
+first_character_age = input(" >>>  ")
+print(fg(177, 0, 191), f' Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
+print(fg(177, 0, 191), f' Votre classe : ', end = " ")
+print(fg(0, 255, 0), f' >  Héro ', end = " ")
+print(fg(255, 0, 0), f' > Barbare ', end = " ")
+print(fg(0, 0, 255), f' > Mage ')
+first_character_class = input(" >>>  ").lower
+
+if first_character_class == 'hero' or first_character_class == 'héro' :
+    player_1 = Character(first_character_name, 100, weapon_1, armor_1, speed)
+elif first_character_class == 'barbare' :
+    player_1 = Barbarian(first_character_name, 100, weapon_1, armor_1, speed)
+elif first_character_class == 'mage' :
+    player_1 = Wizard(first_character_name, 100, weapon_1, armor_1, spell, 5, 80)
+
 # Generate two armors
 armor_1 = Armor('Déicide', 50, 0)
 armor_2 = Armor('Démonicide', 50, 0)
