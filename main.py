@@ -110,19 +110,19 @@ def armor_choice () -> Armor:
     else :
         return Armor(armor_2, randint(25, 50), randint(15, 25))
     
-# spells = [
-#     divine_light = Spell('Lumière Divine');
-#     cerberus = Spell('Invocation de Cerbère');
-#     nuclear_bomb = Spell('I am atomic');
-#     flashing_light = Spell('Eblouissement');
-#     fire_ball = Spell('Invocation Fire Ball');
-#     ice_arrows = Spell('Flèches de givre');
-#     fairy_light = Spell('lumière féerique');
-#     evil_cat = Spell('Invocation méchant Nyan Cat');
-#     wind_blades = Spell('Lames de vent')
-#     black_hole = Spell('Trou Noir')
+spells = []
+#     divine_light = Spell(f'Lumière Divine', randint(15, 20), );
+#     cerberus = Spell(f'Invocation de Cerbère', randint(20, 25));
+#     nuclear_bomb = Spell(f'I am atomic', randint(25, 30));
+#     flashing_light = Spell(f'Eblouissement', randint(10, 15));
+#     fire_ball = Spell(f'Invocation Fire Ball',randint(15, 20) );
+#     ice_arrows = Spell(f'Flèches de givre', randint(20, 25));
+#     fairy_light = Spell(f'lumière féerique', randint(1, 5));
+#     evil_cat = Spell(f'Invocation méchant Nyan Cat', randint(5, 10));
+#     wind_blades = Spell(f'Lames de vent', randint(10, 15));
+#     black_hole = Spell(f'Trou Noir', randint(100, 185), 100)
     
-#     # growing_dick_clito = Spell('Extension du territoire : infinite backshot (in ur ass or pussy which one u prefer)')
+#     # growing_dick_clito = Spell(f'Extension du territoire : infinite backshot (in ur ass or pussy which one u prefer)', randint(10, 20), 100)
 # ]
 
 #start of the project
@@ -196,11 +196,11 @@ first_character = Character(first_character[1], 100, first_character_weapon, )
 
 # creation character
 if first_character[3]  in ['hero', 'héro'] :
-    player_1 = Character(first_character[0], 100, first_character_weapon, first_character_armor, speed)
+    player_1 = Character(first_character[0], 100, first_character_weapon, first_character_armor, )
 elif first_character[3]  == 'barbare' :
-    player_1 = Barbarian(first_character[0], 100, first_character_weapon, first_character_armor, speed)
+    player_1 = Barbarian(first_character[0], 100, first_character_weapon, first_character_armor, )
 elif first_character[3]  == 'mage' :
-    player_1 = Wizard(first_character[0], 100, first_character_weapon, first_character_armor, spell, speed, mana)
+    player_1 = Wizard(first_character[0], 100, first_character_weapon, first_character_armor, spells, , 100)
 
 
 
