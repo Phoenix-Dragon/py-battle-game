@@ -11,8 +11,7 @@ from time import sleep as pause
 from sty import fg
 from os import system as clear
 
-element = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
-
+#start of the project
 clear('cls')
 print(fg(255, 255, 255), f'Chargement')
 pause(1)
@@ -58,38 +57,44 @@ clear('cls')
 pause(1)
 print(fg(177, 0, 191), f'La phase d\'enregistrement va maintenant commencer. ')
 pause(1)
+
+# Name choice
 print(fg(177, 0, 191), f'Votre pseudonyme')
 first_character_name = input(" >>>  ")
 pause(2) 
+
+# Age choice
 print(fg(177, 0, 191), f'Votre âge')
 first_character_age = input(" >>>  ")
 pause(2)
+
+# class choice
 print(fg(177, 0, 191), f'Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
 print(fg(177, 0, 191), f'Votre classe : ', end = " ")
 print(fg(0, 255, 0), f'>  Héro [1] ', end = " ")
 print(fg(255, 0, 0), f'> Barbare [2] ', end = " ")
 print(fg(0, 0, 255), f'> Mage [3] ')
 first_character_class = input(" >>>  ").strip().lower()
-# generate the character and weapon
-
 while first_character_class not in ['1', '2', '3', 'hero', 'héro', 'barbare', 'mage']:
     print(fg(177, 0, 191), f'Votre classe n\'existe pas dans notre base de données')
     first_character_class = input(" >>>  ").strip().lower()
     pause(1)
 
+# Weapon choice
+element = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
 if first_character_class in ['hero', 'héro', '1'] :
     print(fg(177, 0, 191),f'choisissez votre arme : > Épée de {element[randint(0, len(element))]}  > Lance de {element[randint(0, len(element))]}  > Dagues de {element[randint(0, len(element))]}')
-    first_character_choice_weapon = input(" >>>  ").strip().lower()
+    first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
 elif first_character_class in ['barbare', '2'] :
     print(fg(177, 0, 191),f'choisissez votre arme : > Marteau de {element[randint(0, len(element))]}  > Masse de {element[randint(0, len(element))]}  > Bouclier de {element[randint(0, len(element))]}')
-    first_character_choice_weapon = input(" >>>  ").strip().lower()
+    first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
 elif first_character_class == ['mage', '3'] :
     print(fg(177, 0, 191),f'choisissez votre arme : > Baton de {element[randint(0, len(element))]}  > Grimoire de {element[randint(0, len(element))]}  > Sceptre de {element[randint(0, len(element))]}')
-    first_character_choice_weapon = input(" >>>  ").strip().lower()
+    first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
 # # creation character
