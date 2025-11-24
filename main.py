@@ -9,24 +9,29 @@ from rooms.arena import Arena
 from random import randint
 from time import sleep as pause
 from sty import fg
-from os import system  as clear
+from os import system as clear
 
-first_character_class = '0'
-element = [['de lumière', 'de glace', 'de feu', 'de ténèbre'], ['de sang, ']]
+element = ['de lumière', 'de glace', 'de feu', 'de ténèbre', 'de sang', 'de foudre']
 
 clear('cls')
 print(fg(255, 255, 255), f'Chargement')
 pause(1)
+clear('cls')
 print(f'[----------] {randint(0, 5)} %')
 pause(1.5)
+clear('cls')
 print(f'[//--------] {randint(15, 25)} %')
 pause(2)
+clear('cls')
 print(f'[/////-----] {randint(50, 60)} %')
-pause(5)
-print(f'[////////--] {randint(75, 85)} %')
 pause(3)
+clear('cls')
+print(f'[////////--] {randint(75, 85)} %')
+pause(2)
+clear('cls')
 print(f'[//////////] 100%')
 pause(2)
+clear('cls')
 print(fg(20, 148, 20), f"Bonjour nouveau joueur,")
 pause(1)
 print(fg(20, 148, 20), f"Ceci est un votre jour de chance, vous avez été choisi pour participer")
@@ -35,9 +40,8 @@ print(fg(20, 148, 20), f"au nouveau programme en réalité augmentée : Gearroye
 pause(1)
 print(fg(20, 148, 20), f"Ce programme a pour objectif de vous mettre à l'épreuve.")
 pause(1)
-print(fg(20, 148, 20), f"Combat, défi, choix cornélien, tout est représenté pour vous placer dans une position difficile.")
-input('---------------')
-pause(3)
+print(fg(20, 148, 20), f"Combat, défi, choix cornéliens, tout est représenté pour vous placer dans une position difficile.")
+input('- Appuyer sur entrée pour continuer ---> ')
 clear('cls')
 print(fg(20, 148, 20), f" . ")
 pause(1)
@@ -61,39 +65,42 @@ first_character_age = input(" >>>  ")
 pause(2)
 print(fg(177, 0, 191), f'Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
 print(fg(177, 0, 191), f'Votre classe : ', end = " ")
-print(fg(0, 255, 0), f'>  Héro ', end = " ")
-print(fg(255, 0, 0), f'> Barbare ', end = " ")
-print(fg(0, 0, 255), f'> Mage ')
+print(fg(0, 255, 0), f'>  Héro [1] ', end = " ")
+print(fg(255, 0, 0), f'> Barbare [2] ', end = " ")
+print(fg(0, 0, 255), f'> Mage [3] ')
+first_character_class = input(" >>>  ").strip().lower
+# generate the character and weapon
 
-while first_character_class in ['hero', 'héro', 'barbare', 'mage']:
-    print(fg(177, 0, 191), f'', end = '')
+while first_character_class not in ['hero', 'héro', 'barbare', 'mage', '1', '2', '3']:
+    print(fg(177, 0, 191),f'Votre classe n\'existe pas dans notre base de données')
     first_character_class = input(" >>>  ").lower
-pause(1)
-if first_character_class in ['hero', 'héro'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Épée > Lance  > Bouclier')
-    
+    pause(1)
+
+
+if first_character_class in ['hero', 'héro', '1'] :
+    print(fg(177, 0, 191),f'choisissez votre arme : > Épée > Lance  > Dagues')
+    first_character_choice_weapon = input(" >>>  ").lower
+
+
+elif first_character_class in ['barbare', '2'] :
+    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau > Masse  > Bouclier')
+    first_character_choice_weapon = input(" >>>  ").lower
+
+
+elif first_character_class == ['mage', '3'] :
+    print(fg(177, 0, 191),f'choisissez votre arme : > Baton  > Grimoire  > Sceptre')
+    first_character_choice_weapon = input(" >>>  ").lower
 
 
 # creation character
 if first_character_class in ['hero', 'héro'] :
-    player_1 = Character(first_character_name, 100, weapon_1, armor_1, speed)
+    player_1 = Character(first_character_name, 100, first_character_weapon, first_character_armor, speed)
 elif first_character_class == 'barbare' :
-    player_1 = Barbarian(first_character_name, 100, weapon_1, armor_1, speed)
+    player_1 = Barbarian(first_character_name, 100, first_character_weapon, first_character_armor, speed)
 elif first_character_class == 'mage' :
-    player_1 = Wizard(first_character_name, 100, weapon_1, armor_1, spell, 5, 100)
+    player_1 = Wizard(first_character_name, 100, first_character_weapon, first_character_armor, spell, speed, mana)
 
 
-# # Generate armor
-# armor_1 = Armor('Déicide', 50, 0)
-
-# # Generate  weapon
-# weapon_1 = Weapon('Faux', 10, 0)
-
-# #Generate a spell 
-# spell = Spell('Boule de feu', 50, 60)
-
-# # Generate two characters
-# player_1 = Wizard('John', 100, weapon_1, armor_1, spell, 5, 80)
 
 # # Generate some enemies
 # Enemy1 = Enemy("Marqués du sceau", 5, 10)
@@ -107,4 +114,5 @@ elif first_character_class == 'mage' :
 # battle_1 = Arena(player_1, player_2)
 # battle_1.fight()
 
+#turn color to white,
 print(fg(255, 255, 255), f'')
