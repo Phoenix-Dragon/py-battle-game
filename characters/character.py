@@ -22,5 +22,5 @@ class Character :
         print(f'Vous avez infligé {self.weapon.damage} à {other.name}.')
         return other.damage_taken(self, self.weapon.damage)
 
-    def status_changement (self):
+    def status_change (self):
         pass

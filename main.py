@@ -6,7 +6,7 @@ from gears.weapon import Weapon
 from gears.armor import Armor
 from gears.spell import Spell
 from rooms.arena import Arena
-from random import randint
+from random import randint, choice
 from time import sleep as pause
 from sty import fg
 from os import system as clear
@@ -84,20 +84,32 @@ while first_character_class not in ['1', '2', '3', 'hero', 'héro', 'barbare', '
 # Weapon choice
 element = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
 if first_character_class in ['hero', 'héro', '1'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Épée de {element[randint(0, len(element) - 1)]}  > Lance de {element[randint(0, len(element) - 1)]}  > Dagues de {element[randint(0, len(element) - 1)]} ')
-    first_character_weapon_name = input(" >>>  ").strip().lower()
+    print(fg(177, 0, 191),f'choisissez votre arme : > Épée de {choice(element)} [1]  > Lance de {choice(element)} [2]  > Dagues de {choice(element)} [3]')
+    print(fg(177, 0, 191), f' Entrer le numéro')
+    first_character_weapon_name = input(" >>>  ").strip()
+    while first_character_weapon_name not in [ '1', '2', '3'] :
+        print(fg(177, 0, 191), f'Votre choix n\'est pas dans la liste')
+        print(fg(177, 0, 191), f' Entrer le numéro')
+        first_character_weapon_name = input(" >>>  ").strip()
+    if first_character_weapon_name == '1':
+        pass
+    elif first_character_weapon_name == '2':
+        pass
+    else :
+        pass
 
 
 elif first_character_class in ['barbare', '2'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau de {element[randint(0, len(element) - 1)]}  > Masse de {element[randint(0, len(element) - 1)]}  > Bouclier de {element[randint(0, len(element) - 1)]} ')
+    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau de {choice(element)}  > Masse de {choice(element)}  > Bouclier de {choice(element)} ')
     first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
 elif first_character_class == ['mage', '3'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Baton de {element[randint(0, len(element) - 1)]}  > Grimoire de {element[randint(0, len(element) - 1)]}  > Sceptre de {element[randint(0, len(element) - 1)]} ')
+    print(fg(177, 0, 191),f'choisissez votre arme : > Baton de {choice(element)}  > Grimoire de {choice(element)}  > Sceptre de {choice(element)} ')
     first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
+first_character_weapon = Weapon(first_character_weapon_name, )
 # # creation character
 # if first_character_class in ['hero', 'héro'] :
 #     player_1 = Character(first_character_name, 100, first_character_weapon, first_character_armor, speed)

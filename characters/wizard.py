@@ -7,7 +7,7 @@ class Wizard (Character):
         Character.__init__(self, name, hp, weapon, armor, speed)
         self.mana = mana
         self.spell = spell
-
+        
     def attack(self, other):
         choice_attack = [ '1', '2', 'physique', 'magique']
         choosen_attack = '0'
