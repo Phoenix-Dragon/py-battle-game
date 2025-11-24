@@ -73,7 +73,8 @@ print(fg(177, 0, 191), f'Attention, votre classe sera utilisé pour le PVP ou l\
 print(fg(177, 0, 191), f'Votre classe : ', end = " ")
 print(fg(0, 255, 0), f'>  Héro [1] ', end = " ")
 print(fg(255, 0, 0), f'> Barbare [2] ', end = " ")
-print(fg(0, 0, 255), f'> Mage [3] ')
+print(fg(0, 0, 255), f'> Mage [3] ', end='') 
+print(fg(177, 0, 191), f'')
 first_character_class = input(" >>>  ").strip().lower()
 while first_character_class not in ['1', '2', '3', 'hero', 'héro', 'barbare', 'mage']:
     print(fg(177, 0, 191), f'Votre classe n\'existe pas dans notre base de données')
@@ -83,17 +84,17 @@ while first_character_class not in ['1', '2', '3', 'hero', 'héro', 'barbare', '
 # Weapon choice
 element = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
 if first_character_class in ['hero', 'héro', '1'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Épée de {element[randint(0, len(element))]}  > Lance de {element[randint(0, len(element))]}  > Dagues de {element[randint(0, len(element))]}')
+    print(fg(177, 0, 191),f'choisissez votre arme : > Épée de {element[randint(0, len(element) - 1)]}  > Lance de {element[randint(0, len(element) - 1)]}  > Dagues de {element[randint(0, len(element) - 1)]} ')
     first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
 elif first_character_class in ['barbare', '2'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau de {element[randint(0, len(element))]}  > Masse de {element[randint(0, len(element))]}  > Bouclier de {element[randint(0, len(element))]}')
+    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau de {element[randint(0, len(element) - 1)]}  > Masse de {element[randint(0, len(element) - 1)]}  > Bouclier de {element[randint(0, len(element) - 1)]} ')
     first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
 elif first_character_class == ['mage', '3'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Baton de {element[randint(0, len(element))]}  > Grimoire de {element[randint(0, len(element))]}  > Sceptre de {element[randint(0, len(element))]}')
+    print(fg(177, 0, 191),f'choisissez votre arme : > Baton de {element[randint(0, len(element) - 1)]}  > Grimoire de {element[randint(0, len(element) - 1)]}  > Sceptre de {element[randint(0, len(element) - 1)]} ')
     first_character_weapon_name = input(" >>>  ").strip().lower()
 
 
