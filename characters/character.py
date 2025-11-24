@@ -7,6 +7,7 @@ class Character :
         self.armor = armor
         self.speed = speed
         self.weight = self.weapon.weight + self.armor.weight 
+        self.defense = self.armor.weight + self.weapon.defense
         self.is_alive = True
         self.status = 'normal'
     
@@ -21,4 +22,3 @@ class Character :
         print(f'Vous avez infligé {self.weapon.damage} à {other.name}.')
         return other.damage_taken(self, self.weapon.damage)
 
-    

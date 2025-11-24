@@ -1,6 +1,6 @@
 class Armor :
     
-    def __init__(self, name:str, defence:int, weight:int):
+    def __init__(self, name:str, defense:int, weight:int):
         self.name = name
-        self.defence = defence
+        self.defense = defense
         self.weight = weight
