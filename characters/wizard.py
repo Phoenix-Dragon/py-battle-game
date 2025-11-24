@@ -1,9 +1,11 @@
 from characters.character import Character
+from gears.weapon import Weapon
+from gears.armor import Armor
 from gears.spell import Spell
 
 class Wizard (Character):
     
-    def __init__(self, name:str, hp:int, weapon:object, armor:object, spell:list[object], speed:int, mana:int):
+    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, spell:list[Spell], speed:int, mana:int):
         Character.__init__(self, name, hp, weapon, armor, speed)
         self.mana = mana
         self.spell = spell

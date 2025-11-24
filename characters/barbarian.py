@@ -1,8 +1,10 @@
 from characters.character import Character
+from gears.weapon import Weapon
+from gears.armor import Armor
 
 class Barbarian (Character) :
     
-    def __init__(self, name:str, hp:int, weapon:object, armor:object, speed:int):
+    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int):
         Character.__init__(self, name, hp, weapon, armor, speed)
 
     def attack(self, other):

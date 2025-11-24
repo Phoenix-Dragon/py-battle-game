@@ -1,6 +1,9 @@
+from gears.weapon import Weapon
+from gears.armor import Armor
+
 class Character :
 
-    def __init__ (self, name:str, hp:int, weapon:object, armor:object, speed:int):
+    def __init__ (self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int):
         self.name = name
         self.hp = hp
         self.weapon = weapon
