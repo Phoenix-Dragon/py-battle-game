@@ -11,7 +11,7 @@ from time import sleep as pause
 from sty import fg
 from os import system as clear
 
-element = ['de lumière', 'de glace', 'de feu', 'de ténèbre', 'de sang', 'de foudre']
+element = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
 
 clear('cls')
 print(fg(255, 255, 255), f'Chargement')
@@ -41,7 +41,8 @@ pause(1)
 print(fg(20, 148, 20), f"Ce programme a pour objectif de vous mettre à l'épreuve.")
 pause(1)
 print(fg(20, 148, 20), f"Combat, défi, choix cornéliens, tout est représenté pour vous placer dans une position difficile.")
-input('- Appuyer sur entrée pour continuer ---> ')
+pause(1)
+input('- [ Entrée ] ---> ')
 clear('cls')
 print(fg(20, 148, 20), f" . ")
 pause(1)
@@ -68,37 +69,36 @@ print(fg(177, 0, 191), f'Votre classe : ', end = " ")
 print(fg(0, 255, 0), f'>  Héro [1] ', end = " ")
 print(fg(255, 0, 0), f'> Barbare [2] ', end = " ")
 print(fg(0, 0, 255), f'> Mage [3] ')
-first_character_class = input(" >>>  ").strip().lower
+first_character_class = input(" >>>  ").strip().lower()
 # generate the character and weapon
 
-while first_character_class not in ['hero', 'héro', 'barbare', 'mage', '1', '2', '3']:
-    print(fg(177, 0, 191),f'Votre classe n\'existe pas dans notre base de données')
-    first_character_class = input(" >>>  ").lower
+while first_character_class not in ['1', '2', '3', 'hero', 'héro', 'barbare', 'mage']:
+    print(fg(177, 0, 191), f'Votre classe n\'existe pas dans notre base de données')
+    first_character_class = input(" >>>  ").strip().lower()
     pause(1)
 
-
 if first_character_class in ['hero', 'héro', '1'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Épée > Lance  > Dagues')
-    first_character_choice_weapon = input(" >>>  ").lower
+    print(fg(177, 0, 191),f'choisissez votre arme : > Épée de {element[randint(0, len(element))]}  > Lance de {element[randint(0, len(element))]}  > Dagues de {element[randint(0, len(element))]}')
+    first_character_choice_weapon = input(" >>>  ").strip().lower()
 
 
 elif first_character_class in ['barbare', '2'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau > Masse  > Bouclier')
-    first_character_choice_weapon = input(" >>>  ").lower
+    print(fg(177, 0, 191),f'choisissez votre arme : > Marteau de {element[randint(0, len(element))]}  > Masse de {element[randint(0, len(element))]}  > Bouclier de {element[randint(0, len(element))]}')
+    first_character_choice_weapon = input(" >>>  ").strip().lower()
 
 
 elif first_character_class == ['mage', '3'] :
-    print(fg(177, 0, 191),f'choisissez votre arme : > Baton  > Grimoire  > Sceptre')
-    first_character_choice_weapon = input(" >>>  ").lower
+    print(fg(177, 0, 191),f'choisissez votre arme : > Baton de {element[randint(0, len(element))]}  > Grimoire de {element[randint(0, len(element))]}  > Sceptre de {element[randint(0, len(element))]}')
+    first_character_choice_weapon = input(" >>>  ").strip().lower()
 
 
-# creation character
-if first_character_class in ['hero', 'héro'] :
-    player_1 = Character(first_character_name, 100, first_character_weapon, first_character_armor, speed)
-elif first_character_class == 'barbare' :
-    player_1 = Barbarian(first_character_name, 100, first_character_weapon, first_character_armor, speed)
-elif first_character_class == 'mage' :
-    player_1 = Wizard(first_character_name, 100, first_character_weapon, first_character_armor, spell, speed, mana)
+# # creation character
+# if first_character_class in ['hero', 'héro'] :
+#     player_1 = Character(first_character_name, 100, first_character_weapon, first_character_armor, speed)
+# elif first_character_class == 'barbare' :
+#     player_1 = Barbarian(first_character_name, 100, first_character_weapon, first_character_armor, speed)
+# elif first_character_class == 'mage' :
+#     player_1 = Wizard(first_character_name, 100, first_character_weapon, first_character_armor, spell, speed, mana)
 
 
 
@@ -110,9 +110,6 @@ elif first_character_class == 'mage' :
 # Enemy5 = Enemy("Juge des échos", 10, 20)
 # Enemy6 = Enemy("Enchainé sombre", 10, 20)
 # Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)
-
-# battle_1 = Arena(player_1, player_2)
-# battle_1.fight()
 
 #turn color to white,
 print(fg(255, 255, 255), f'')

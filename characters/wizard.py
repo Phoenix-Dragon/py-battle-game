@@ -3,7 +3,7 @@ from gears.spell import Spell
 
 class Wizard (Character):
     
-    def __init__(self, name:str, hp:int, weapon:object, armor:object, spell:object, speed:int, mana:int):
+    def __init__(self, name:str, hp:int, weapon:object, armor:object, spell:list[object], speed:int, mana:int):
         Character.__init__(self, name, hp, weapon, armor, speed)
         self.mana = mana
         self.spell = spell
@@ -20,3 +20,5 @@ class Wizard (Character):
             elif choosen_attack == 'magique' or choosen_attack == '2':
                 print(f'Vous avez infligé {self.spell.damage} à {other.name}.')
                 return other.damage_taken(self, self.spell.damage)
+            else : 
+                print(f'Votre attaque n\'existe pas ')
