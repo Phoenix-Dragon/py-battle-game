@@ -98,7 +98,7 @@ def armor_choice () -> Armor:
     element = ['béton qui détonne', 'ronce', 'fer', 'pierre', 'sang', 'muscle']
     armor_1 = f'Armure de {choice(element)}'
     armor_2 = f'Armure de {choice(element)}'
-    print(fg(177, 0, 191),f'Choisissez votre arme : > {armor_1} [1]  > {armor_2} [2]')
+    print(fg(177, 0, 191),f'Choisissez votre armure : > {armor_1} [1]  > {armor_2} [2]')
     print(fg(177, 0, 191), f'Entrer le numéro')
     first_character_armor_name = input(" >>>  ").strip()
     while first_character_armor_name not in [ '1', '2'] :
@@ -109,6 +109,21 @@ def armor_choice () -> Armor:
         return Armor(armor_1, randint(25, 50), randint(15, 25))
     else :
         return Armor(armor_2, randint(25, 50), randint(15, 25))
+    
+# spells = [
+#     divine_light = Spell('Lumière Divine');
+#     cerberus = Spell('Invocation de Cerbère');
+#     nuclear_bomb = Spell('I am atomic');
+#     flashing_light = Spell('Eblouissement');
+#     fire_ball = Spell('Invocation Fire Ball');
+#     ice_arrows = Spell('Flèches de givre');
+#     fairy_light = Spell('lumière féerique');
+#     evil_cat = Spell('Invocation méchant Nyan Cat');
+#     wind_blades = Spell('Lames de vent')
+#     black_hole = Spell('Trou Noir')
+    
+#     # growing_dick_clito = Spell('Extension du territoire : infinite backshot (in ur ass or pussy which one u prefer)')
+# ]
 
 #start of the project
 clear('cls')
@@ -132,7 +147,7 @@ pause(2)
 clear('cls')
 print(fg(20, 148, 20), f"Bonjour nouveau joueur,")
 pause(1)
-print(fg(20, 148, 20), f"Ceci est un votre jour de chance, vous avez été choisi pour participer")
+print(fg(20, 148, 20), f"Ceci est votre jour de chance, vous avez été choisi pour participer")
 pause(1)
 print(fg(20, 148, 20), f"au nouveau programme en réalité augmentée : Gearroyer.")
 pause(1)
@@ -157,37 +172,35 @@ pause(1)
 print(fg(177, 0, 191), f'La phase d\'enregistrement va maintenant commencer. ')
 pause(1)
 
+#  Initalizing character
 first_character = generate_character()
 
-
 # Weapon choice
-if first_character[3] in ['hero', 'héro', '1'] :
+if first_character[2] in ['hero', 'héro', '1'] :
     first_character_weapon = hero_weapon_choice()
-
-elif first_character[3] in ['barbare', '2'] :
+elif first_character[2] in ['barbare', '2'] :
     first_character_weapon = barbarian_weapon_choice()
-
-elif first_character[3] == ['mage', '3'] :
+elif first_character[2] == ['mage', '3'] :
     first_character_weapon = wizard_weapon_choice()
     
 # Armor choice
-if first_character[3] in ['hero', 'héro', '1'] :
-    first_character_weapon = armor_choice()
+if first_character[2] in ['hero', 'héro', '1'] :
+    first_character_armor = armor_choice()
+elif first_character[2] in ['barbare', '2'] :
+    first_character_armor = armor_choice()
+elif first_character[2] == ['mage', '3'] :
+    first_character_armor = armor_choice()
 
-elif first_character[3] in ['barbare', '2'] :
-    first_character_weapon = armor_choice()
-
-elif first_character[3] == ['mage', '3'] :
-    first_character_weapon = armor_choice()
 
 first_character = Character(first_character[1], 100, first_character_weapon, )
-# # creation character
-# if first_character_class in ['hero', 'héro'] :
-#     player_1 = Character(first_character_name, 100, first_character_weapon, first_character_armor, speed)
-# elif first_character_class == 'barbare' :
-#     player_1 = Barbarian(first_character_name, 100, first_character_weapon, first_character_armor, speed)
-# elif first_character_class == 'mage' :
-#     player_1 = Wizard(first_character_name, 100, first_character_weapon, first_character_armor, spell, speed, mana)
+
+# creation character
+if first_character[3]  in ['hero', 'héro'] :
+    player_1 = Character(first_character[0], 100, first_character_weapon, first_character_armor, speed)
+elif first_character[3]  == 'barbare' :
+    player_1 = Barbarian(first_character[0], 100, first_character_weapon, first_character_armor, speed)
+elif first_character[3]  == 'mage' :
+    player_1 = Wizard(first_character[0], 100, first_character_weapon, first_character_armor, spell, speed, mana)
 
 
 
