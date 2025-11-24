@@ -5,10 +5,13 @@ from gears.spell import Spell
 
 class Wizard (Character):
     
-    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, spell:list[Spell], speed:int, mana:int):
+    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int, mana:int, spell:list[Spell]):
         Character.__init__(self, name, hp, weapon, armor, speed)
         self.mana = mana
         self.spell = spell
+        self.weight = self.weapon.weight + self.armor.weight 
+        self.defense = self.armor.defense + self.weapon.defense
+
         
     def attack(self, other):
         choice_attack = [ '1', '2', 'physique', 'magique']
