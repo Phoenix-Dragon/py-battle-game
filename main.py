@@ -172,13 +172,13 @@ elif first_character[3] == ['mage', '3'] :
     
 # Armor choice
 if first_character[3] in ['hero', 'héro', '1'] :
-    first_character_weapon = hero_armor_choice()
+    first_character_weapon = armor_choice()
 
 elif first_character[3] in ['barbare', '2'] :
-    first_character_weapon = barbarian_armor_choice()
+    first_character_weapon = armor_choice()
 
 elif first_character[3] == ['mage', '3'] :
-    first_character_weapon = wizard_armor_choice()
+    first_character_weapon = armor_choice()
 
 first_character = Character(first_character[1], 100, first_character_weapon, )
 # # creation character
