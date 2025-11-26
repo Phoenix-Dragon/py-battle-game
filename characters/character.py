@@ -15,15 +15,18 @@ class Character :
         self.status = 'normal'
     
     def damage_taken(self, other, damage_send):
-        self.hp -= damage_send
-        print(f'{self.name} a subit {damage_send} de dégats')
+        self.hp -= damage_send * ((100 - self.defense) / 100)
+        print(f'{self.name} a subit {damage_send * ((100 - self.defense) / 100)} de dégats')
         print(f'{self.name} a maintenant {self.hp} PV')
         if self.hp <= 0 :
             self.is_alive = False
     
     def attack(self, other):
-        print(f'Vous avez infligé {self.weapon.damage} à {other.name}.')
+        print(f'Vous avez infligé {self.weapon.damage  * ((100 - other.defense) / 100)} à {other.name}.')
         return other.damage_taken(self, self.weapon.damage)
 
-    def status_change (self):
-        pass
+    def status_change (self, status_change):
+        self.status = status_change
+
+    def attack_pnj_choice (self, other):
+        return self.attack(other)

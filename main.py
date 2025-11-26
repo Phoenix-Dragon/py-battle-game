@@ -6,35 +6,11 @@ from gears.weapon import Weapon
 from gears.armor import Armor
 from gears.spell import Spell
 from rooms.arena import Arena
+from menus.user_interface import Interface
 from random import randint, choice
 from time import sleep as pause
 from sty import fg
 from os import system as clear
-
-def generate_character () -> list[str]:
-    # Name choice
-    print(fg(177, 0, 191), f'Votre pseudonyme')
-    first_character_name = input(" >>>  ")
-    pause(2) 
-
-    # Age choice
-    print(fg(177, 0, 191), f'Votre âge')
-    first_character_age = input(" >>>  ")
-    pause(2)
-
-    # Class choice
-    print(fg(177, 0, 191), f'Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
-    print(fg(177, 0, 191), f'Votre classe : ', end = " ")
-    print(fg(0, 255, 0), f'>  Héro [1] ', end = " ")
-    print(fg(255, 0, 0), f'> Barbare [2] ', end = " ")
-    print(fg(0, 0, 255), f'> Mage [3] ', end='') 
-    print(fg(177, 0, 191), f'')
-    first_character_class = input(" >>>  ").strip().lower()
-    while first_character_class not in ['1', '2', '3', 'hero', 'héro', 'barbare', 'mage']:
-        print(fg(177, 0, 191), f'Votre classe n\'existe pas dans notre base de données')
-        first_character_class = input(" >>>  ").strip().lower()
-        pause(1)
-    return [first_character_name, first_character_age, first_character_class]
 
 # Weapon choice
 def hero_weapon_choice () -> Weapon:
@@ -109,71 +85,40 @@ def armor_choice () -> Armor:
         return Armor(armor_1, randint(25, 50), randint(15, 25))
     else :
         return Armor(armor_2, randint(25, 50), randint(15, 25))
-    
-spells = []
-#     divine_light = Spell(f'Lumière Divine', randint(15, 20), );
-#     cerberus = Spell(f'Invocation de Cerbère', randint(20, 25));
-#     nuclear_bomb = Spell(f'I am atomic', randint(25, 30));
-#     flashing_light = Spell(f'Eblouissement', randint(10, 15));
-#     fire_ball = Spell(f'Invocation Fire Ball',randint(15, 20) );
-#     ice_arrows = Spell(f'Flèches de givre', randint(20, 25));
-#     fairy_light = Spell(f'lumière féerique', randint(1, 5));
-#     evil_cat = Spell(f'Invocation méchant Nyan Cat', randint(5, 10));
-#     wind_blades = Spell(f'Lames de vent', randint(10, 15));
-#     black_hole = Spell(f'Trou Noir', randint(100, 185), 100)
-    
-#     # growing_dick_clito = Spell(f'Extension du territoire : infinite backshot (in ur ass or pussy which one u prefer)', randint(10, 20), 100)
-# ]
 
-#start of the project
-clear('cls')
-print(fg(255, 255, 255), f'Chargement')
-pause(1)
-clear('cls')
-print(f'[----------] {randint(0, 5)} %')
-pause(1.5)
-clear('cls')
-print(f'[//--------] {randint(15, 25)} %')
-pause(2)
-clear('cls')
-print(f'[/////-----] {randint(50, 60)} %')
-pause(3)
-clear('cls')
-print(f'[////////--] {randint(75, 85)} %')
-pause(2)
-clear('cls')
-print(f'[//////////] 100%')
-pause(2)
-clear('cls')
-print(fg(20, 148, 20), f"Bonjour nouveau joueur,")
-pause(1)
-print(fg(20, 148, 20), f"Ceci est votre jour de chance, vous avez été choisi pour participer")
-pause(1)
-print(fg(20, 148, 20), f"au nouveau programme en réalité augmentée : Gearroyer.")
-pause(1)
-print(fg(20, 148, 20), f"Ce programme a pour objectif de vous mettre à l'épreuve.")
-pause(1)
-print(fg(20, 148, 20), f"Combat, défi, choix cornéliens, tout est représenté pour vous placer dans une position difficile.")
-pause(1)
-input('- [ Entrée ] --> ')
-clear('cls')
-print(fg(20, 148, 20), f" . ")
-pause(1)
-clear('cls')
-pause(1)
-print(fg(20, 148, 20), f" . ")
-pause(1)
-clear('cls')
-pause(1)
-print(fg(20, 148, 20), f" . ")
-pause(1)
-clear('cls')
-pause(1)
-print(fg(177, 0, 191), f'La phase d\'enregistrement va maintenant commencer. ')
-pause(1)
+divine_light = Spell(f'Lumière Divine', randint(15, 20), 20)
+cerberus = Spell(f'Invocation de Cerbère', randint(20, 25), 25)
+nuclear_bomb = Spell(f'I am atomic', randint(25, 30), 30)
+flashing_light = Spell(f'Eblouissement', randint(10, 15), 10)
+fire_ball = Spell(f'Invocation Fire Ball',randint(15, 20), 15)
+ice_arrows = Spell(f'Flèches de givre', randint(20, 25), 20)
+fairy_light = Spell(f'lumière féerique', randint(1, 5), 5)
+evil_cat = Spell(f'Invocation méchant Nyan Cat', randint(5, 10), 10)
+wind_blades = Spell(f'Lames de vent', randint(10, 15), 15)
+black_hole = Spell(f'Trou Noir', randint(100, 185), 100)
 
-#  Initalizing character
-first_character = generate_character()
+all_spells = [
+    'divine_light',
+    'cerberus',
+    'nuclear_bomb',
+    'flashing_light',
+    'fire_ball',
+    'ice_arrows',
+    'fairy_light',
+    'evil_cat',
+    'wind_blades',
+    'black_hole'
+]    
+
+def spells_choice_generation (all_spells):
+    pass
+
+# -> start of the game 
+game = Interface() # Generate the game 
+
+game.starting_game_display() # Display the start of the game
+
+first_character = game.character_menu_display() # return list[str]    #Initalizing character
 
 # Weapon choice
 if first_character[2] in ['hero', 'héro', '1'] :
@@ -192,26 +137,24 @@ elif first_character[2] == ['mage', '3'] :
     first_character_armor = armor_choice()
 
 
-first_character = Character(first_character[1], 100, first_character_weapon, )
-
 # creation character
-if first_character[3]  in ['hero', 'héro'] :
+if first_character[2]  in ['hero', 'héro'] :
     player_1 = Character(first_character[0], 100, first_character_weapon, first_character_armor, )
-elif first_character[3]  == 'barbare' :
+elif first_character[2]  == 'barbare' :
     player_1 = Barbarian(first_character[0], 100, first_character_weapon, first_character_armor, )
-elif first_character[3]  == 'mage' :
-    player_1 = Wizard(first_character[0], 100, first_character_weapon, first_character_armor, spells, , 100)
+elif first_character[2]  == 'mage' :
+    player_1 = Wizard(first_character[0], 100, first_character_weapon, first_character_armor, 10, 100, all_spells)
 
 
 
 # # Generate some enemies
-# Enemy1 = Enemy("Marqués du sceau", 5, 10)
-# Enemy2 = Enemy("Frappe-fidèle", 5, 10)
-# Enemy3 = Enemy("Initié du gear", 5, 10)
-# Enemy4 = Enemy("Sentinelle voilés", 10, 20)
-# Enemy5 = Enemy("Juge des échos", 10, 20)
-# Enemy6 = Enemy("Enchainé sombre", 10, 20)
-# Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)
+# Enemy1 = Enemy("Marqués du sceau", 5, 10)                             ennemy_1 = Character("Marqués du sceau", 100, )
+# Enemy2 = Enemy("Frappe-fidèle", 5, 10)                                   ennemy_2 = Character("Frappe-fidèle", 100, )
+# Enemy3 = Enemy("Initié du gear", 5, 10)                                   ennemy_3 = Character("Initié du gear", 150, )
+# Enemy4 = Enemy("Sentinelle voilés", 10, 20)                             ennemy_4 = Character("Sentinelle voilés", 150, )
+# Enemy5 = Enemy("Juge des échos", 10, 20)                              ennemy_5 = Character("Juge des échos", 200, )
+# Enemy6 = Enemy("Enchainé sombre", 10, 20)                            ennemy_6 = Character("Enchainé sombre", 200, )
+# Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)         boss = Character("Chef et Gardien du gear Ombre", 500, )
 
 #turn color to white,
 print(fg(255, 255, 255), f'')
