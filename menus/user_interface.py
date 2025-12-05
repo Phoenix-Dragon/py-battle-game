@@ -9,6 +9,7 @@ class Interface :
         pass
 
     def starting_game_display (self):
+        
         #start of the project
         clear('cls')
         print(fg(255, 255, 255), f'Chargement')
@@ -57,8 +58,8 @@ class Interface :
         pause(1)
 
     def character_menu_display (self) -> list[str]:
+        
         # Name choice
-
         print(fg(177, 0, 191), f'Votre pseudonyme')
         first_character_name = input(" >>>  ")
         pause(2) 
