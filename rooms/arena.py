@@ -2,53 +2,52 @@ from time import sleep as pause
 from random import randint
 
 class Arena:
+    
     def __init__(self, first_character, second_character):
         self.first_character = first_character
         self.second_character = second_character
 
     def fight(self):
-        print("\n" + "="*30)
+        print("\n" + "=" * 30)
         print(" L'ARÈNE VOUS OUVRE SES PORTES ")
-        print("="*30)
+        print("=" * 30)
         print(f"COMBATTANT 1 :\n{self.first_character}")
         print("-" * 15)
         print(f"COMBATTANT 2 :\n{self.second_character}")
-        print("="*30 + "\n")
-        pause(2)
-
-        # Tant que les deux sont vivants
+        print("=" * 30 + "\n")
+        input("Appuyez sur [Entrée] pour commencer le combat...")
+        round_counter = 1
         while self.first_character.is_alive and self.second_character.is_alive:
-            
-            # Logique d'initiative simplifiée pour la lisibilité
-            # On détermine qui attaque en premier selon la vitesse
+            print(f"\n--- ROUND {round_counter} ---")
             if self.first_character.speed >= self.second_character.speed:
-                attacker, defender = self.first_character, self.second_character
+                p1, p2 = self.first_character, self.second_character
             else:
-                attacker, defender = self.second_character, self.first_character
-            
-            # Tour de l'attaquant
-            attacker.attack(defender)
-            self.print_results() # Affichage demandé par le PDF
-            pause(1)
-            
-            if not defender.is_alive: break # Si le défenseur meurt, fin du combat
+                p1, p2 = self.second_character, self.first_character
 
-            # Riposte du défenseur
-            defender.attack(attacker)
-            self.print_results() # Affichage demandé par le PDF
-            pause(1)
-
+            p1.attack(p2)
+            if not p2.is_alive: break 
+            print("...")
+            pause(0.5)
+            p2.attack(p1)
+            self.print_results()
+            
+            if self.first_character.is_alive and self.second_character.is_alive:
+                input("\n>>> Appuyez sur [Entrée] pour le round suivant...")
+                # system('cls')
+            round_counter += 1
         self.announce_winner()
 
     def print_results(self):
-        """Affiche l'état actuel des combattants comme demandé dans le PDF."""
-        print("\n--- Bilan du round ---")
-        print(f"{self.first_character.name}: {max(0, self.first_character.hp)} HP")
-        print(f"{self.second_character.name}: {max(0, self.second_character.hp)} HP")
-        print("----------------------\n")
+        print(f"\n[État] {self.first_character.name}: {self.first_character.hp:.2f} HP")
+        print(f"[État] {self.second_character.name}: {self.second_character.hp:.2f} HP")
 
     def announce_winner(self):
+        print("\n" + "*"*30)
         if self.first_character.is_alive:
-            print(f"VICTOIRE ! {self.first_character.name} a remporté le combat !")
+            print(f"VICTOIRE ! {self.first_character.name} remporte le combat !")
+            print(f"Il lui reste {self.first_character.hp:.2f} PV.")
         else:
             print(f"DÉFAITE... {self.first_character.name} est tombé au combat.")
+            print(f"{self.second_character.name} l'emporte avec {self.second_character.hp:.2f} PV restants.")
+        print("*"*30 + "\n")
+        input("Appuyez sur [Entrée] pour quitter l'arène.")
