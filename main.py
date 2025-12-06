@@ -13,7 +13,7 @@ from gears.spell import Spell
 from rooms.arena import Arena
 from menus.user_interface import Interface
 from menus.initial_menu import Initial_menu
-
+from menus.story_menu import Story_menu
 
 def generate_random_weapon(category):
     """Génère une arme aléatoire selon la catégorie."""
@@ -87,69 +87,6 @@ def create_opponent():
     armor = generate_random_armor()
     return Character("Le Vilain", 100, weapon, armor, randint(10, 20))
 
-if __name__ == "__main__":
-    game_ui = Interface()
-    
-    # 1. Intro
-    game_ui.starting_game_display()
-    
-    # 2. Menu Principal
-    # Note : Initial_menu renvoie un choix, on ne met pas la logique DANS le menu, mais le menu nous dit quoi faire.
-    # Pour simplifier ici, on suppose que l'utilisateur veut faire du JCJ (choix 1) comme demandé.
-    
-    print(fg(255, 255, 255)) # Reset couleur
-    
-    # 3. Création du personnage joueur
-    player = create_player(game_ui)
-    print(f"\nPersonnage créé : {player.name} (HP: {player.hp}) avec {player.weapon.name} !")
-    
-    # 4. Création de l'adversaire (PVP simulé ou PNJ)
-    # Le cahier des charges dit "instancier deux personnages" [cite: 55]
-    opponent = create_opponent()
-    print(f"Votre adversaire sera : {opponent.name} (HP: {opponent.hp}) !\n")
-    
-    input("Appuyez sur Entrée pour entrer dans l'arène...")
-    
-    # 5. Lancement de l'arène [cite: 90, 97]
-    arena = Arena(player, opponent)
-    arena.fight()
-
-
-
-# # -> start of the game 
-# game = Interface() # Generate the game 
-
-# game.starting_game_display() # Display the start of the game
-
-# first_character = game.character_menu_display() # return list[str]    #Initalizing character
-
-# # Weapon choice
-# if first_character[2] in ['hero', 'héro', '1'] :
-#     first_character_weapon = hero_weapon_choice()
-# elif first_character[2] in ['barbare', '2'] :
-#     first_character_weapon = barbarian_weapon_choice()
-# elif first_character[2] == ['mage', '3'] :
-#     first_character_weapon = wizard_weapon_choice()
-    
-# # Armor choice
-# if first_character[2] in ['hero', 'héro', '1'] :
-#     first_character_armor = armor_choice()
-# elif first_character[2] in ['barbare', '2'] :
-#     first_character_armor = armor_choice()
-# elif first_character[2] == ['mage', '3'] :
-#     first_character_armor = armor_choice()
-
-
-# # creation character
-# if first_character[2]  in ['hero', 'héro'] :
-#     player_1 = Character(first_character[0], 100, first_character_weapon, first_character_armor, )
-# elif first_character[2]  == 'barbare' :
-#     player_1 = Barbarian(first_character[0], 100, first_character_weapon, first_character_armor, )
-# elif first_character[2]  == 'mage' :
-#     player_1 = Wizard(first_character[0], 100, first_character_weapon, first_character_armor, 10, 100, all_spells)
-
-
-
 # # # Generate some enemies
 # # Enemy1 = Enemy("Marqués du sceau", 5, 10)                             ennemy_1 = Character("Marqués du sceau", 100, )
 # # Enemy2 = Enemy("Frappe-fidèle", 5, 10)                                   ennemy_2 = Character("Frappe-fidèle", 100, )
@@ -158,6 +95,32 @@ if __name__ == "__main__":
 # # Enemy5 = Enemy("Juge des échos", 10, 20)                              ennemy_5 = Character("Juge des échos", 200, )
 # # Enemy6 = Enemy("Enchainé sombre", 10, 20)                            ennemy_6 = Character("Enchainé sombre", 200, )
 # # Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)         boss = Character("Chef et Gardien du gear Ombre", 500, )
+
+if __name__ == "__main__":
+    game_ui = Interface()
+    game_ui.starting_game_display()
+    
+    # On boucle tant que le joueur ne veut pas quitter
+    running = True
+    while running:
+        # On appelle le menu et on récupère le choix
+        menu_choice = Initial_menu().menu_display()
+        
+        if menu_choice == "1": # MODE JCJ
+            player = create_player(game_ui)
+            opponent = create_opponent()
+            arena = Arena(player, opponent)
+            arena.fight()
+            
+        elif menu_choice == "2": # MODE HISTOIRE
+            print("Lancement du mode histoire...")
+            # Ici tu pourrais appeler : Story_menu().menu_display()
+            # Pour l'instant on met un placeholder
+            print("(Fonctionnalité en cours de développement)")
+            
+        elif menu_choice == "3": # QUITTER
+            print("Au revoir !")
+            running = False # Arrête la boucle
 
 #turn color to white,
 print(fg(255, 255, 255), f'')
