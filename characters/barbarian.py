@@ -5,7 +5,7 @@ from gears.armor import Armor
 class Barbarian (Character) :
     
     def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int):
-        Character.__init__(self, name, hp, weapon, armor, speed)
+        super().__init__(self, name, hp, weapon, armor, speed)
         self.weight = self.weapon.weight + self.armor.weight 
         self.defense = self.armor.defense + self.weapon.defense
 

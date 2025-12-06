@@ -13,11 +13,16 @@ class Character :
         self.defense = self.armor.defense + self.weapon.defense
         self.is_alive = True
         self.status = 'normal'
+
+    def __str__(self):
+        return (f"--- {self.name} ---\n"
+                f"PV: {self.hp} | Vitesse: {self.speed}\n"
+                f"Arme: {self.weapon}\n"
+                f"Armure: {self.armor}")
     
     def damage_taken(self, other, damage_send):
         self.hp -= damage_send * ((100 - self.defense) / 100)
         print(f'{self.name} a subit {damage_send * ((100 - self.defense) / 100)} de dégats')
-        print(f'{self.name} a maintenant {self.hp} PV')
         if self.hp <= 0 :
             self.is_alive = False
     

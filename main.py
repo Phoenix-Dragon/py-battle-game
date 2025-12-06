@@ -21,13 +21,13 @@ def generate_random_weapon(category):
     element = choice(elements)
     
     if category == 'hero':
-        names = [f'Épée de {element} [1]', f'Lance de {element} [2]', f'Dagues de {element} [3]']
+        names = [f'Épée de {element}', f'Lance de {element}', f'Dagues de {element}']
         stats = [(35, 40), (30, 30), (20, 10)] 
     elif category == 'barbare':
-        names = [f'Marteau de {element} [1]', f'Hache de {element} [2]', f'Bouclier de {element} [3]']
+        names = [f'Marteau de {element}', f'Hache de {element}', f'Bouclier de {element}']
         stats = [(60, 60), (60, 60), (40, 70)] 
     elif category == 'mage':
-        names = [f'Baton de {element} [1]', f'Grimoire de {element} [2]', f'Sceptre de {element} [3]']
+        names = [f'Baton de {element}', f'Grimoire de {element}', f'Sceptre de {element}']
         stats = [(10, 10), (5, 5), (10, 10)]
     
     idx = randint(0, 2)
@@ -59,22 +59,6 @@ def get_wizard_spells():
 # evil_cat = Spell(f'Invocation méchant Nyan Cat', randint(5, 10), 10)
 # wind_blades = Spell(f'Lames de vent', randint(10, 15), 15)
 # black_hole = Spell(f'Trou Noir', randint(100, 185), 100)
-
-# all_spells = [
-#     'divine_light',
-#     'cerberus',
-#     'nuclear_bomb',
-#     'flashing_light',
-#     'fire_ball',
-#     'ice_arrows',
-#     'fairy_light',
-#     'evil_cat',
-#     'wind_blades',
-#     'black_hole'
-# ]    
-
-# def spells_choice_generation (all_spells):
-#     pass
 
 def create_player(interface):
     """Utilise l'interface pour créer le joueur."""
