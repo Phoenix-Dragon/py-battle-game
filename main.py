@@ -2,8 +2,6 @@ from random import randint, sample, choice
 from sty import fg
 from os import system as clear
 from time import sleep as pause
-
-# Imports selon l'arborescence
 from characters.character import Character
 from characters.barbarian import Barbarian
 from characters.wizard import Wizard
@@ -99,28 +97,49 @@ def create_opponent():
 if __name__ == "__main__":
     game_ui = Interface()
     game_ui.starting_game_display()
-    
-    # On boucle tant que le joueur ne veut pas quitter
+
     running = True
     while running:
-        # On appelle le menu et on récupère le choix
         menu_choice = Initial_menu().menu_display()
-        
-        if menu_choice == "1": # MODE JCJ
+    
+        if menu_choice == "1": 
             player = create_player(game_ui)
-            opponent = create_opponent()
-            arena = Arena(player, opponent)
-            arena.fight()
+            wants_to_fight = True
+            while wants_to_fight and player.is_alive:
+                opponent = create_opponent()
+                print(f"\n>>> Un nouvel adversaire entre dans l'arène : {opponent.name} ! <<<")
+                arena = Arena(player, opponent)
+                arena.fight()
+                if player.is_alive:
+                    print(f"\nBravo {player.name}, vous avez remporté ce duel !")
+                    print(f"Il vous reste {player.hp:.2f} PV.")
+                    sub_choice = ""
+                    while sub_choice not in ["1", "2"]:
+                        print("\nQue voulez-vous faire ?")
+                        print("1. Enchaîner un autre combat (Adversaire aléatoire)")
+                        print("2. Quitter l'arène (Retour au menu principal)")
+                        sub_choice = input(">>> ")
+                    if sub_choice == "2":
+                        wants_to_fight = False
+                        print("Vous quittez l'arène victorieux sous les applaudissements !")
+                    else:
+                        print("Vous vous préparez pour le prochain combat...")
+                        print(f'Vous recevez un sort de soin mineur. hp')
+                        player.hp += randint(10, 20)   
+                else:
+                    print("\nVous avez succombé à vos blessures...")
+                    print("Game Over pour cette session d'arène.")
+                    wants_to_fight = False
+                    
+            input("Appuyez sur [Entrée] pour revenir au menu principal...")
             
-        elif menu_choice == "2": # MODE HISTOIRE
+        elif menu_choice == "2": 
             print("Lancement du mode histoire...")
-            # Ici tu pourrais appeler : Story_menu().menu_display()
-            # Pour l'instant on met un placeholder
             print("(Fonctionnalité en cours de développement)")
             
-        elif menu_choice == "3": # QUITTER
+        elif menu_choice == "3": 
             print("Au revoir !")
-            running = False # Arrête la boucle
+            running = False
 
 #turn color to white,
 print(fg(255, 255, 255), f'')
