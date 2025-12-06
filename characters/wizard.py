@@ -6,8 +6,12 @@ from gears.spell import Spell
 class Wizard(Character):
     def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int, mana:int, spell:list[Spell]):
         super().__init__(name, hp, weapon, armor, speed)
+        self.name_class = 'mage'
         self.mana = mana
-        self.spell = spell 
+        self.spell = spell
+        self.weight = self.weapon.weight + self.armor.weight 
+        self.defense = self.armor.defense + self.weapon.defense
+
 
     def __str__(self):
         base_info = super().__str__()
@@ -15,7 +19,7 @@ class Wizard(Character):
         return f"{base_info}\nMana: {self.mana}\nSorts: {spells_str}"
 
     def attack(self, other):
-        print(f"\nC'est à {self.name} (Mage) de jouer.")
+        print(f"\nC'est à {self.name} de jouer.")
         choice = ""
         while choice not in ['1', '2']:
             print("1. Attaque Physique")
@@ -28,29 +32,24 @@ class Wizard(Character):
             self.magical_attack(other)
 
     def physical_attack(self, other):
-        dmg = self.weapon.damage
-        print(f"-> {self.name} frappe avec {self.weapon.name} !")
-        other.damage_taken(dmg)
+            print(f"-> {self.name} donne un coup de bâton !")
+            other.damage_taken(self, self.weapon.damage)
 
     def magical_attack(self, other):
-        print("Quel sort voulez-vous lancer ?")
+        print("\nQuel sort voulez-vous lancer ?")
         for index, spell in enumerate(self.spell):
             print(f"{index + 1}. {spell.name} (Dégâts: {spell.damage}, Mana: {spell.mana_cost})")
         
         try:
             choice = int(input(">>> ")) - 1
             selected_spell = self.spell[choice]
-            
             if self.mana >= selected_spell.mana_cost:
                 self.mana -= selected_spell.mana_cost
-                print(f"-> {self.name} lance {selected_spell.name} !")
-                print(f"(Mana restant : {self.mana})")
-                other.damage_taken(selected_spell.damage)
+                print(f"-> {self.name} incante {selected_spell.name} !")
+                other.damage_taken(self, selected_spell.damage)
             else:
-                print("Pas assez de mana ! Vous donnez un coup de bâton par défaut.")
+                print("Pas assez de mana ! Vous attaquez physiquement.")
                 self.physical_attack(other)
         except (ValueError, IndexError):
-            print("Sort invalide ! Vous ratez votre tour de magie et tapez avec votre arme.")
+            print("Raté ! Vous attaquez physiquement.")
             self.physical_attack(other)
-
-    
