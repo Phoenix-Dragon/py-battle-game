@@ -13,6 +13,19 @@ from menus.user_interface import Interface
 from menus.initial_menu import Initial_menu
 from menus.story_menu import Story_menu
 
+opponent_names = [
+    "Le Sanguinaire",
+    "Frappe-Fidèle",
+    "Sentinelle Voilée",
+    "L'Initiée de l'Ombre",
+    "Marqué du Sceau",
+    "Le Destructeur",
+    "Dame Vengeance",
+    "Tueur d'Ombres",
+    "Le Fléau des Rois",
+    "Chevalier Solitaire"
+]
+
 def generate_random_weapon(category):
     """Génère une arme aléatoire selon la catégorie."""
     elements = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
@@ -81,9 +94,21 @@ def create_player(interface):
 
 def create_opponent():
     """Crée un adversaire basique pour le 1v1."""
-    weapon = generate_random_weapon('hero')
+    
+    # Choix du nom aléatoire
+    name = choice(opponent_names))
+    opponent_class_choice = choice(['hero', 'barbare', 'mage'])
     armor = generate_random_armor()
-    return Character("Le Vilain", 100, weapon, armor, randint(10, 20))
+    if opponent_class_choice == 'hero':
+        weapon = generate_random_weapon('hero')
+        return Character(name, 100, weapon, armor, randint(10, 20))
+    elif opponent_class_choice == 'barbare':
+        weapon = generate_random_weapon('barbare')
+        return Barbarian(name, 120, weapon, armor, randint(5, 15))
+    elif opponent_class_choice == 'mage':
+        weapon = generate_random_weapon('mage')
+        spells = get_wizard_spells()
+        return Wizard(name, 80, weapon, armor, randint(10, 25), 100, spells)
 
 # # # Generate some enemies
 # # Enemy1 = Enemy("Marqués du sceau", 5, 10)                             ennemy_1 = Character("Marqués du sceau", 100, )
