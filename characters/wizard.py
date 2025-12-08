@@ -4,6 +4,7 @@ from random import randint, choice
 class Wizard(Character):
     def __init__(self, name, hp, weapon, armor, speed, mana, spell, is_player=True):
         super().__init__(name, hp, weapon, armor, speed, is_player)
+        self.name_classe = 'mage'
         self.mana = mana
         self.spell = spell 
 
@@ -37,13 +38,12 @@ class Wizard(Character):
             for index, spell in enumerate(self.spell):
                 print(f"{index + 1}. {spell.name} (Dégâts: {spell.damage}, Mana: {spell.mana_cost})")
             try:
-                choix = int(input(">>> ")) - 1
-                selected_spell = self.spell[choix]
+                choice = int(input(">>> ")) - 1
+                selected_spell = self.spell[choice]
                 self._cast_spell(selected_spell, other)
             except (ValueError, IndexError):
                 print("Action annulée, frappe physique par défaut.")
                 self.physical_attack(other)
-        
         else:
             affordable_spells = [s for s in self.spell if s.mana_cost <= self.mana]
             if affordable_spells:

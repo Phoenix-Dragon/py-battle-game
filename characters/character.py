@@ -11,6 +11,7 @@ class Character:
         self.is_player = is_player 
         self.reputation = 0 
         self.confidence = 0
+        self.name_class = 'hero'
         self.weight = self.weapon.weight + self.armor.weight 
         self.defense = self.armor.defense + self.weapon.defense
         self.is_alive = True
