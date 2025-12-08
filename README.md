@@ -6,29 +6,29 @@ utilisant les principes de la Programmation Orientée Objet (POO).
 Il est conçu pour modéliser des personnages, leurs équipements (armes et armures) et les interactions de combat au sein d'une arène.Le but principal est de comprendre et de pratiquer l'encapsulation, l'héritage et la gestion de l'état (HP, statut, etc.) entre différentes classes
 
 .📁 Structure des Fichiers
-Le projet est organisé en modules pour séparer clairement les responsabilités :
-
-PY-BATTLE-GAME/
-├── main.py
-├── characters/
-│   ├── barbarian.py
-│   ├── character.py
-│   └── wizard.py
-├── gears/
-│   ├── armor.py
-│   ├── spell.py
-│   └── weapon.py
-├── menus/
-│   ├── difficulty_menu.py   
-│   ├── initial_menu.py      
-│   ├── story_menu.py        
-│   └── user_interface.py
-├── rooms/
-│   ├── arena.py
-│ 
-└── README.md 
-
-
+Le projet est organisé en modules pour séparer clairement les responsabilités :  
+  
+PY-BATTLE-GAME/  
+├── main.py    
+├── characters/  
+│   ├── barbarian.py  
+│   ├── character.py  
+│   └── wizard.py  
+├── gears/  
+│   ├── armor.py  
+│   ├── spell.py  
+│   └── weapon.py  
+├── menus/  
+│   ├── difficulty_menu.py     
+│   ├── initial_menu.py        
+│   ├── story_menu.py          
+│   └── user_interface.py  
+├── rooms/  
+│   ├── arena.py  
+│   
+└── README.md   
+  
+  
 🧩 Classes Principales
 
 1. Character (dans characters/character.py)
