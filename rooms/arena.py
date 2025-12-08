@@ -27,13 +27,12 @@ class Arena:
             p1.attack(p2)
             if not p2.is_alive: break 
             print("...")
-            pause(0.5)
+            pause(1)
             p2.attack(p1)
             self.print_results()
             
             if self.first_character.is_alive and self.second_character.is_alive:
                 input("\n>>> Appuyez sur [Entrée] pour le round suivant...")
-                # system('cls')
             round_counter += 1
         self.announce_winner()
 

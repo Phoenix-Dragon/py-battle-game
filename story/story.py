@@ -19,17 +19,20 @@ class Story:
         print(fg(200, 100, 100) + "\nSOUDAIN, UN CHOIX S'OFFRE À VOUS :" + fg.rs)
         print("1. Regarder autour de soi (Lent, les gens vous huent, mais vous remarquez une boutique)")
         print("2. Courir plus vite (Rapide, vous bousculez tout le monde)")
+        
         choice1 = input(">>> ")
         while choice1 not in ["1", "2"]:
             choice1 = input(">>> ")
+
         if choice1 == "1":
             print("\nVous ralentissez. Les villageois vous huent.")
             print(fg(255, 0, 0) + ">> Réputation -5" + fg.rs)
             self.player.reputation -= 5
         else:
             print("\nVous courez plus vite, bousculant les passants sur votre chemin.")
-            print(fg(0, 255, 0) + ">> Réputation +2" + fg.rs)
+            print(fg(0, 255, 0) + ">> Réputation +2" + fg.rs) 
             self.player.reputation += 2
+        
         pause(3)
         print("\nVous arrivez finalement sur une place bondée. L'homme s'arrête.")
         print("--- 'Ouf, on est arrivés à temps. Regarde, le culte part en croisade.'")
@@ -40,9 +43,11 @@ class Story:
         print(fg(200, 100, 100) + "\nCHOIX DE CONFIANCE :" + fg.rs)
         print("1. Lui faire confiance : 'Il me semblait avoir vu leurs bottes briller.'")
         print("2. Mentir : 'Non ce n'est rien. Leur départ m'a ému.'")
+        
         choice2 = input(">>> ")
         while choice2 not in ["1", "2"]:
             choice2 = input(">>> ")
+            
         if choice2 == "1":
             print("\nVous lui révélez la vérité. L'homme semble surpris, mais confiant.")
             print(fg(0, 255, 0) + ">> Confidence +10" + fg.rs)
@@ -51,7 +56,9 @@ class Story:
             print("\nVous gardez le secret. L'homme hausse les épaules.")
             print(fg(255, 0, 0) + ">> Confidence -5" + fg.rs)
             self.player.confidence -= 5
+
         print(f"\nFIN du Chapitre 1. Votre réputation est à {self.player.reputation} et votre confiance est à {self.player.confidence}.")
         pause(3)
         clear('cls')
-        return True 
+        
+        return True
