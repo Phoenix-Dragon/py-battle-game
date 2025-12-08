@@ -1,5 +1,8 @@
 from characters.character import Character
 from random import randint, choice
+from gears.weapon import Weapon
+from gears.armor import Armor
+from gears.spell import Spell
 
 class Wizard(Character):
     def __init__(self, name, hp, weapon, armor, speed, mana, spell, is_player=True):
@@ -38,8 +41,8 @@ class Wizard(Character):
             for index, spell in enumerate(self.spell):
                 print(f"{index + 1}. {spell.name} (Dégâts: {spell.damage}, Mana: {spell.mana_cost})")
             try:
-                choice = int(input(">>> ")) - 1
-                selected_spell = self.spell[choice]
+                choice_spell = int(input(">>> ")) - 1
+                selected_spell = self.spell[choice_spell]
                 self._cast_spell(selected_spell, other)
             except (ValueError, IndexError):
                 print("Action annulée, frappe physique par défaut.")

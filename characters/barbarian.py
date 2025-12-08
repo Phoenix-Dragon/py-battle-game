@@ -1,4 +1,6 @@
 from characters.character import Character
+from gears.weapon import Weapon
+from gears.armor import Armor
 
 class Barbarian (Character) :
     
