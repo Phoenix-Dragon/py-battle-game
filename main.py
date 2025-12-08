@@ -141,7 +141,7 @@ if __name__ == "__main__":
                         print("Vous quittez l'arène victorieux sous les applaudissements !")
                     else:
                         print("Vous vous préparez pour le prochain combat...")
-                        print(f'Vous recevez un sort de soin mineur. hp')
+                        print(f'Vous recevez un sort de soin mineur.')
                         player.hp += randint(10, 20)   
                 else:
                     print("\nVous avez succombé à vos blessures...")
@@ -159,7 +159,17 @@ if __name__ == "__main__":
                     player = create_player(game_ui)
                 story_instance = Story(player) 
                 print(f"\nPréparation du mode Histoire en difficulté {difficulty_choice}...")
-                story_instance.start_chapter1() 
+                result = story_instance.start_chapter1() 
+                if result == "fight":
+                    print("\n>>> DÉBUT DU COMBAT SCÉNARISÉ <<<")
+                    opponent = create_opponent() 
+                    arena = Arena(player, opponent)
+                    arena.fight()
+                if player.is_alive:
+                     print("Vous avez survécu à l'embuscade...")
+                     # The rest of the story will follow later...
+                else:
+                     print("Votre aventure s'arrête ici.")
                 input("Appuyez sur [Entrée] pour revenir au menu principal...")
 
         elif menu_choice == "3": 

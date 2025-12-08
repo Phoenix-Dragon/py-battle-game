@@ -8,57 +8,65 @@ class Story:
         self.player = player
         
     def start_chapter1(self):
+        from random import choice
+        enemy_names_narrative = ["Guerrier de l'Ombre", "Spectre Hurlant", "Chevalier Déchu", "Traqueur du Vide"]
+        random_enemy_name = choice(enemy_names_narrative)
         clear('cls')
-        print(fg(255, 255, 0) + "=== CHAPITRE 1 : L'ÉVEIL ===" + fg.rs)
+        print(fg(255, 255, 0) + "=== CHAPITRE 1 : LES SEPT ===" + fg.rs)
         pause(2)
-        print("\nVous vous réveillez en sursaut alors qu'un homme en tunique court droit vers vous.")
-        print(f"--- 'Te voilà enfin {self.player.name} ! Je t'ai cherché partout.'")
-        print("Il se met à vous tirer par le bras à travers la foule...")
+        print("\nUne fumée noire et épaisse vous entoure. Intrigué, vous tentez d'avancer, mais en vain :")
+        print("cette brume semble vous suivre, obstruant votre vue en continu.")
+        print("Un léger vent vient de derrière vous et, faute d'autre piste, vous décidez de suivre cette direction.")
+        pause(5)
+        print("\nAlors qu'il vous semble avoir marché pendant des heures, le vent s'intensifie,")
+        print("balayant la fumée qui vous bloquait la vue.")
+        print(fg(200, 200, 200) + "Tout autour de vous se dressent d'immenses murs de vieilles pierres, effritées" + fg.rs)
+        print(fg(200, 200, 200) + "à certains endroits, recouvertes de végétation à d'autres, mais solides." + fg.rs)
+        print("Semblable à un colisée, la structure est si haute que vous n'en voyez pas le sommet.")
+        pause(5)
+        print("\nPerdu dans votre contemplation, vous ne remarquez qu'après un instant qu'un homme")
+        print("de forte carrure se tient derrière vous. Il attend patiemment que vous le remarquiez.")
+        pause(3)
+        print("\nUne fois chose faite, il déclare d'un ton doux mais d'une voix puissante :")
+        print(fg(0, 255, 255) + f"« Bienvenue, héros ({self.player.name}). Ton arrivée est une surprise, et pourtant tu as" + fg.rs)
+        print(fg(0, 255, 255) + "tout de même réussi à nous faire attendre, tant les récits à ton sujet sont nombreux." + fg.rs)
+        print(fg(0, 255, 255) + "Mais ne te méprends pas : tu n'es pas vanté. Bien au contraire, les Sept t'ont à l'œil." + fg.rs)
+        print(fg(0, 255, 255) + "Ils chercheront à te nuire à n'importe quel instant. »" + fg.rs)
+        pause(6)
+        print("\n« Les Sept ? Mais... » balbutiez-vous, le ton hésitant.")
+        print("Les informations sont lourdes à encaisser. Peut-être grâce à un déni salvateur,")
+        print("vous arrivez à passer outre l'annonce de votre mort imminente.")
+        print("« Que veulent-ils ? Et que suis-je censé leur vouloir pour être menacé de la sorte ? »")
+        pause(5)
+        print("\nL'image de l'homme semble osciller, se brouille, avant de se rétablir.")
+        print("Cette fois-ci, il apparaît plus frêle, d'un certain âge, vêtu d'une toge modeste.")
+        print("D'une voix plus rauque, presque caverneuse, il répond :")
+        pause(3)
+        print(fg(255, 165, 0) + "« Vous voulez la même chose l'un de l'autre. La mort. »" + fg.rs)
+        print(fg(255, 165, 0) + "« Il n'y a qu'ainsi que la paix... ou la tyrannie sera établie. »" + fg.rs)
         pause(4)
-        print("\nVous repartez dans la direction d'où l'homme est venu.")
-        print(fg(200, 100, 100) + "\nSOUDAIN, UN CHOIX S'OFFRE À VOUS :" + fg.rs)
-        print("1. Regarder autour de soi (Lent, les gens vous huent, mais vous remarquez une boutique)")
-        print("2. Courir plus vite (Rapide, vous bousculez tout le monde)")
-        
-        choice1 = input(">>> ")
-        while choice1 not in ["1", "2"]:
-            choice1 = input(">>> ")
-
-        if choice1 == "1":
-            print("\nVous ralentissez. Les villageois vous huent.")
-            print(fg(255, 0, 0) + ">> Réputation -5" + fg.rs)
-            self.player.reputation -= 5
-        else:
-            print("\nVous courez plus vite, bousculant les passants sur votre chemin.")
-            print(fg(0, 255, 0) + ">> Réputation +2" + fg.rs) 
-            self.player.reputation += 2
-        
+        print("\nLe vieil homme désigne le gigantesque édifice autour de vous.")
+        print(fg(255, 165, 0) + "« Ce lieu est sacré pour eux... Ils y résident. »" + fg.rs)
+        print(fg(255, 165, 0) + "« Je te conseille d'aller à leur rencontre et de les affronter, plutôt que d'attendre qu'ils te tombent dessus. »" + fg.rs)
+        pause(5)
+        print("\nHochant la tête, vous cherchez un escalier du regard, prêt à aller affronter ces fameux « Sept ».")
+        print("Votre arme bien en main, une détermination brûlante dans votre poitrine.")
+        print("Vous saluez l'homme, puis lui tournez le dos, prêt à débuter votre nouvelle aventure.")
         pause(3)
-        print("\nVous arrivez finalement sur une place bondée. L'homme s'arrête.")
-        print("--- 'Ouf, on est arrivés à temps. Regarde, le culte part en croisade.'")
+        print(".")
+        pause(1)
+        print("..")
+        pause(1)
+        print("...")
+        pause(1)
+        print(fg(255, 0, 0) + "\nUN SIFFLEMENT RETENTIT DERRIÈRE VOTRE TÊTE." + fg.rs)
+        print("Instinctivement, vous vous retournez : une attaque frôle votre tête, vous ratant de peu.")
+        print(f"L'homme redevient flou, sa silhouette se déforme, se tord... jusqu'à adopter celle de : {random_enemy_name.upper()}.")
         pause(3)
-        print("\nVous observez les soldats du culte. Capes pourpres... Une faible lueur semble s'échapper de leurs bottes.")
+        print("\nIl fonce sur vous, prêt à porter une nouvelle salve de coups.")
+        print(fg(255, 0, 0) + "« Je t'avais prévenu, héros... Nous chercherons à te nuire à chaque instant. »" + fg.rs)
         pause(3)
-        print("\nL'homme vous regarde : 'Ça va ? Tu semblais avoir vu quelque chose ? Dis-moi.'")
-        print(fg(200, 100, 100) + "\nCHOIX DE CONFIANCE :" + fg.rs)
-        print("1. Lui faire confiance : 'Il me semblait avoir vu leurs bottes briller.'")
-        print("2. Mentir : 'Non ce n'est rien. Leur départ m'a ému.'")
-        
-        choice2 = input(">>> ")
-        while choice2 not in ["1", "2"]:
-            choice2 = input(">>> ")
-            
-        if choice2 == "1":
-            print("\nVous lui révélez la vérité. L'homme semble surpris, mais confiant.")
-            print(fg(0, 255, 0) + ">> Confidence +10" + fg.rs)
-            self.player.confidence += 10
-        else:
-            print("\nVous gardez le secret. L'homme hausse les épaules.")
-            print(fg(255, 0, 0) + ">> Confidence -5" + fg.rs)
-            self.player.confidence -= 5
-
-        print(f"\nFIN du Chapitre 1. Votre réputation est à {self.player.reputation} et votre confiance est à {self.player.confidence}.")
-        pause(3)
-        clear('cls')
-        
-        return True
+        print("\nVous serrez votre arme. Votre cœur s'emballe.")
+        print(fg(255, 0, 0) + "LE PREMIER AFFRONTEMENT COMMENCE." + fg.rs)
+        pause(2)
+        return "fight"
