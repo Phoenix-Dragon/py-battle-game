@@ -1,25 +1,3 @@
-
-    def story_mode_menu_display(self):
-        choice = ""
-        while choice not in ["1", "2"]:
-            print("\n=== MODE HISTOIRE ===")
-            print("1. Choisir la difficulté et commencer")
-            print("2. Retour au menu principal")
-            choice = input(" >>>  ")
-        return choice
-
-    def difficulty_menu_display(self):
-        choice = ""
-        while choice not in ["1", "2", "3"]:
-            print("\n=== CHOIX DE DIFFICULTÉ ===")
-            print("1. Facile")
-            print("2. Moyen")
-            print("3. Difficile")
-            choice = input(" >>>  ")
-        difficulties = {"1": "Facile", "2": "Moyen", "3": "Difficile"}
-        print(f">>> Difficulté choisie : {difficulties[choice]}")
-        return choice
-
 from time import sleep as pause
 from os import system as clear
 from random import randint, choice
@@ -59,12 +37,14 @@ class Interface:
         print(fg(20, 148, 20), f"Ce programme a pour objectif de vous mettre à l'épreuve.")
         pause(1)
         print(fg(20, 148, 20), f"Combat, défi, choix cornélien, tout est représenté pour vous placer dans une position difficile.")
+        input(' -- Appuyez sur [Entrer] pour continuer --')
+        clear('cls')
         pause(1)
         print(fg(20, 148, 20), f"La phase d'enregistrement va maintenant commencer.")
         pause(1)
 
     def initial_menu_display(self):
-        """Affiche le menu principal et retourne le choix (1, 2 ou 3)."""
+        """Displays the main menu and returns the selection (1, 2, or 3)."""
         choice = ""
         while choice not in ["1", "2", "3"]:
             print("\n=== MENU PRINCIPAL ===")
@@ -75,7 +55,7 @@ class Interface:
         return choice
 
     def story_mode_menu_display(self):
-        """Affiche le sous-menu du mode histoire et retourne le choix (1 ou 2)."""
+        """Displays the story mode submenu and returns the selection (1 or 2)."""
         choice = ""
         while choice not in ["1", "2"]:
             print("\n=== MODE HISTOIRE ===")
@@ -85,7 +65,7 @@ class Interface:
         return choice
 
     def difficulty_menu_display(self):
-        """Affiche le menu de difficulté et retourne le choix (1, 2 ou 3)."""
+        """Displays the difficulty menu and returns the selection (1, 2, or 3)."""
         choice = ""
         while choice not in ["1", "2", "3"]:
             print("\n=== CHOIX DE DIFFICULTÉ ===")
@@ -95,7 +75,7 @@ class Interface:
             choice = input(" >>>  ")
         difficulties = {"1": "Facile", "2": "Moyen", "3": "Difficile"}
         print(f">>> Difficulté choisie : {difficulties[choice]}")
-        return choice # Retourne '1', '2' ou '3'
+        return choice
         
     def character_menu_display (self) -> list[str]:
         print(fg(177, 0, 191), f'Votre pseudonyme')
