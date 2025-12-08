@@ -10,8 +10,7 @@ from gears.armor import Armor
 from gears.spell import Spell
 from rooms.arena import Arena
 from menus.user_interface import Interface
-from menus.initial_menu import Initial_menu
-from menus.story_menu import Story_menu
+from menus.story_menu import Story
 
 opponent_names = [
     "Le Sanguinaire",
@@ -119,11 +118,13 @@ def create_opponent():
 
 if __name__ == "__main__":
     game_ui = Interface()
-    game_ui.starting_game_display()
-
+    player = None
     running = True
+    game_ui.starting_game_display()
+    player = create_player(game_ui)
+    story = Story(player)
     while running:
-        menu_choice = Initial_menu().menu_display()
+        menu_choice = game_ui.initial_menu_display()
     
         if menu_choice == "1": 
             player = create_player(game_ui)
@@ -157,12 +158,16 @@ if __name__ == "__main__":
             input("Appuyez sur [Entrée] pour revenir au menu principal...")
             
         elif menu_choice == "2": 
+            story_menu_choice = game_ui.story_mode_menu_display()
+            if story_menu_choice == "1":
+                difficulty_choice = game_ui.difficulty_menu_display()
             if 'player' not in locals() or player is None:
                 print("Création de votre personnage pour l'histoire...")
                 player = create_player(game_ui)
-            story = Story_menu(player)
-            story.menu_display()
-
+            print(f"\nPréparation du mode Histoire en difficulté {difficulty_choice}...")
+            story.start_chapter1()
+            input("Appuyez sur [Entrée] pour revenir au menu principal...")
+            
         elif menu_choice == "3": 
             print("Au revoir !")
             running = False
