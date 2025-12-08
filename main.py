@@ -96,7 +96,7 @@ def create_opponent():
     """Crée un adversaire basique pour le 1v1."""
     
     # Choix du nom aléatoire
-    name = choice(opponent_names))
+    name = choice(opponent_names)
     opponent_class_choice = choice(['hero', 'barbare', 'mage'])
     armor = generate_random_armor()
     if opponent_class_choice == 'hero':

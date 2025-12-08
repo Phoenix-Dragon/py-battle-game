@@ -13,6 +13,7 @@ class Character :
         self.weight = self.weapon.weight + self.armor.weight 
         self.defense = self.armor.defense + self.weapon.defense
         self.is_alive = True
+        self.is_character = True
         self.status = 'normal'
 
     def __str__(self):
