@@ -10,7 +10,7 @@ from gears.armor import Armor
 from gears.spell import Spell
 from rooms.arena import Arena
 from menus.user_interface import Interface
-from menus.story_menu import Story
+from story.story import Story
 
 opponent_names = [
     "Le Sanguinaire",
@@ -29,7 +29,6 @@ def generate_random_weapon(category):
     """Generates a random weapon based on the category."""
     elements = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
     element = choice(elements)
-    
     if category == 'hero':
         names = [f'Épée de {element}', f'Lance de {element}', f'Dagues de {element}']
         stats = [(35, 40), (30, 30), (20, 10)] 
@@ -39,7 +38,6 @@ def generate_random_weapon(category):
     elif category == 'mage':
         names = [f'Baton de {element}', f'Grimoire de {element}', f'Sceptre de {element}']
         stats = [(10, 10), (5, 5), (10, 10)]
-    
     idx = randint(0, 2)
     defense_bonus = 20 if category == 'barbare' and idx == 2 else 0
     return Weapon(names[idx], randint(stats[idx][0]-5, stats[idx][0]+5), stats[idx][1], defense_bonus)
@@ -75,17 +73,13 @@ def create_player(interface):
     infos = interface.character_menu_display() 
     name = infos[0]
     c_class = infos[2] 
-    
     armor = generate_random_armor()
-    
     if c_class in ['1', 'hero', 'héro']:
         weapon = generate_random_weapon('hero')
         return Character(name, 100, weapon, armor, randint(10, 20), True)
-        
     elif c_class in ['2', 'barbare']:
         weapon = generate_random_weapon('barbare')
         return Barbarian(name, 120, weapon, armor, randint(5, 15), True) 
-        
     elif c_class in ['3', 'mage']:
         weapon = generate_random_weapon('mage')
         spells = get_wizard_spells()
@@ -121,11 +115,9 @@ if __name__ == "__main__":
     player = None
     running = True
     game_ui.starting_game_display()
-    player = create_player(game_ui)
     story = Story(player)
     while running:
         menu_choice = game_ui.initial_menu_display()
-    
         if menu_choice == "1": 
             player = create_player(game_ui)
             wants_to_fight = True
@@ -154,9 +146,8 @@ if __name__ == "__main__":
                     print("\nVous avez succombé à vos blessures...")
                     print("Game Over pour cette session d'arène.")
                     wants_to_fight = False
-                    
             input("Appuyez sur [Entrée] pour revenir au menu principal...")
-            
+        
         elif menu_choice == "2": 
             story_menu_choice = game_ui.story_mode_menu_display()
             if story_menu_choice == "1":
@@ -167,7 +158,7 @@ if __name__ == "__main__":
             print(f"\nPréparation du mode Histoire en difficulté {difficulty_choice}...")
             story.start_chapter1()
             input("Appuyez sur [Entrée] pour revenir au menu principal...")
-            
+
         elif menu_choice == "3": 
             print("Au revoir !")
             running = False
