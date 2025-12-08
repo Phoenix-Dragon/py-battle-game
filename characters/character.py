@@ -1,20 +1,23 @@
 from gears.weapon import Weapon
 from gears.armor import Armor
 
-class Character :
-
-    def __init__ (self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int):
+class Character:
+    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int, is_player:bool = True):
         self.name = name
-        self.hp = hp
+        self.hp = float(hp)
         self.weapon = weapon
         self.armor = armor
         self.speed = speed
-        self.name_class = 'héro'
+        self.is_player = is_player 
+        self.reputation = 0 
+        self.confidence = 0
         self.weight = self.weapon.weight + self.armor.weight 
         self.defense = self.armor.defense + self.weapon.defense
         self.is_alive = True
-        self.is_character = True
-        self.status = 'normal'
+
+    def attack(self, other):
+        print(f"-> {self.name} attaque avec {self.weapon.name} !")
+        return other.damage_taken(self, self.weapon.damage)
 
     def __str__(self):
         return (f"--- {self.name} ({self.name_class}) ---\n"
@@ -31,10 +34,6 @@ class Character :
         if self.hp <= 0:
             self.hp = 0
             self.is_alive = False
-    
-    def attack(self, other):
-        potential_dmg = self.weapon.damage * ((100 - other.defense) / 100)
-        return other.damage_taken(self, self.weapon.damage)
     
     def status_change (self, status_change):
         self.status = status_change

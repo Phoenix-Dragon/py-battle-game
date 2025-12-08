@@ -27,7 +27,7 @@ opponent_names = [
 ]
 
 def generate_random_weapon(category):
-    """Génère une arme aléatoire selon la catégorie."""
+    """Generates a random weapon based on the category."""
     elements = ['lumière', 'glace', 'feu', 'ténèbre', 'sang', 'foudre']
     element = choice(elements)
     
@@ -72,7 +72,7 @@ def get_wizard_spells():
 # black_hole = Spell(f'Trou Noir', randint(100, 185), 100)
 
 def create_player(interface):
-    """Utilise l'interface pour créer le joueur."""
+    """Use the interface to create the player."""
     infos = interface.character_menu_display() 
     name = infos[0]
     c_class = infos[2] 
@@ -81,43 +81,41 @@ def create_player(interface):
     
     if c_class in ['1', 'hero', 'héro']:
         weapon = generate_random_weapon('hero')
-        return Character(name, 100, weapon, armor, randint(10, 20))
+        return Character(name, 100, weapon, armor, randint(10, 20), True)
         
     elif c_class in ['2', 'barbare']:
         weapon = generate_random_weapon('barbare')
-        return Barbarian(name, 120, weapon, armor, randint(5, 15)) 
+        return Barbarian(name, 120, weapon, armor, randint(5, 15), True) 
         
     elif c_class in ['3', 'mage']:
         weapon = generate_random_weapon('mage')
         spells = get_wizard_spells()
-        return Wizard(name, 80, weapon, armor, randint(10, 25), 100, spells)
+        return Wizard(name, 80, weapon, armor, randint(10, 25), 100, spells,True)
 
 def create_opponent():
-    """Crée un adversaire basique pour le 1v1."""
-    
-    # Choix du nom aléatoire
+    """Creates a basic opponent for 1v1."""
     name = choice(opponent_names)
     opponent_class_choice = choice(['hero', 'barbare', 'mage'])
     armor = generate_random_armor()
     if opponent_class_choice == 'hero':
         weapon = generate_random_weapon('hero')
-        return Character(name, 100, weapon, armor, randint(10, 20))
+        return Character(name, 100, weapon, armor, randint(10, 20), is_player=False)
     elif opponent_class_choice == 'barbare':
         weapon = generate_random_weapon('barbare')
-        return Barbarian(name, 120, weapon, armor, randint(5, 15))
+        return Barbarian(name, 120, weapon, armor, randint(5, 15), is_player=False)
     elif opponent_class_choice == 'mage':
         weapon = generate_random_weapon('mage')
         spells = get_wizard_spells()
-        return Wizard(name, 80, weapon, armor, randint(10, 25), 100, spells)
+        return Wizard(name, 80, weapon, armor, randint(10, 25), 100, spells, is_player=False)
 
-# # # Generate some enemies
-# # Enemy1 = Enemy("Marqués du sceau", 5, 10)                             ennemy_1 = Character("Marqués du sceau", 100, )
-# # Enemy2 = Enemy("Frappe-fidèle", 5, 10)                                   ennemy_2 = Character("Frappe-fidèle", 100, )
-# # Enemy3 = Enemy("Initié du gear", 5, 10)                                   ennemy_3 = Character("Initié du gear", 150, )
-# # Enemy4 = Enemy("Sentinelle voilés", 10, 20)                             ennemy_4 = Character("Sentinelle voilés", 150, )
-# # Enemy5 = Enemy("Juge des échos", 10, 20)                              ennemy_5 = Character("Juge des échos", 200, )
-# # Enemy6 = Enemy("Enchainé sombre", 10, 20)                            ennemy_6 = Character("Enchainé sombre", 200, )
-# # Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)         boss = Character("Chef et Gardien du gear Ombre", 500, )
+# # Generate some enemies
+# Enemy1 = Enemy("Marqués du sceau", 5, 10)                             ennemy_1 = Character("Marqués du sceau", 100, )
+# Enemy2 = Enemy("Frappe-fidèle", 5, 10)                                   ennemy_2 = Character("Frappe-fidèle", 100, )
+# Enemy3 = Enemy("Initié du gear", 5, 10)                                   ennemy_3 = Character("Initié du gear", 150, )
+# Enemy4 = Enemy("Sentinelle voilés", 10, 20)                             ennemy_4 = Character("Sentinelle voilés", 150, )
+# Enemy5 = Enemy("Juge des échos", 10, 20)                              ennemy_5 = Character("Juge des échos", 200, )
+# Enemy6 = Enemy("Enchainé sombre", 10, 20)                            ennemy_6 = Character("Enchainé sombre", 200, )
+# Boss = Enemy("Chef et Gardien du gear Ombre", 20, 30)         boss = Character("Chef et Gardien du gear Ombre", 500, )
 
 if __name__ == "__main__":
     game_ui = Interface()
@@ -159,9 +157,12 @@ if __name__ == "__main__":
             input("Appuyez sur [Entrée] pour revenir au menu principal...")
             
         elif menu_choice == "2": 
-            print("Lancement du mode histoire...")
-            print("(Fonctionnalité en cours de développement)")
-            
+            if 'player' not in locals() or player is None:
+                print("Création de votre personnage pour l'histoire...")
+                player = create_player(game_ui)
+            story = Story_menu(player)
+            story.menu_display()
+
         elif menu_choice == "3": 
             print("Au revoir !")
             running = False

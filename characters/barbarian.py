@@ -1,11 +1,9 @@
 from characters.character import Character
-from gears.weapon import Weapon
-from gears.armor import Armor
 
 class Barbarian (Character) :
     
-    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int):
-        super().__init__(name, hp, weapon, armor, speed)
+    def __init__(self, name, hp, weapon, armor, speed, is_player = True) :
+        super().__init__(name, hp, weapon, armor, speed, is_player)
         self.name_class = 'barbare'
         self.weight = self.weapon.weight + self.armor.weight 
         self.defense = self.armor.defense + self.weapon.defense

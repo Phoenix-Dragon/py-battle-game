@@ -1,55 +1,60 @@
 from characters.character import Character
-from gears.weapon import Weapon
-from gears.armor import Armor
-from gears.spell import Spell
+from random import randint, choice
 
 class Wizard(Character):
-    def __init__(self, name:str, hp:int, weapon:Weapon, armor:Armor, speed:int, mana:int, spell:list[Spell]):
-        super().__init__(name, hp, weapon, armor, speed)
-        self.name_class = 'mage'
+    def __init__(self, name, hp, weapon, armor, speed, mana, spell, is_player=True):
+        super().__init__(name, hp, weapon, armor, speed, is_player)
         self.mana = mana
-        self.spell = spell
-        self.weight = self.weapon.weight + self.armor.weight 
-        self.defense = self.armor.defense + self.weapon.defense
-
-
-    def __str__(self):
-        base_info = super().__str__()
-        spells_str = ", ".join([spell.name for spell in self.spell])
-        return f"{base_info}\nMana: {self.mana}\nSorts: {spells_str}"
+        self.spell = spell 
 
     def attack(self, other):
-        print(f"\nC'est à {self.name} de jouer.")
-        choice = ""
-        while choice not in ['1', '2']:
-            print("1. Attaque Physique")
-            print("2. Attaque Magique")
-            choice = input(">>> ")
-        
-        if choice == '1':
-            self.physical_attack(other)
-        elif choice == '2':
-            self.magical_attack(other)
+        if self.is_player:
+            print(f"\nC'est à vous ({self.name}) de jouer.")
+            user_choice = ""
+            while user_choice not in ['1', '2']:
+                print("1. Attaque Physique")
+                print("2. Attaque Magique")
+                user_choice = input(">>> ")
+            
+            if user_choice == '1':
+                self.physical_attack(other)
+            elif user_choice == '2':
+                self.magical_attack(other)
+        else:
+            print(f"\nC'est au tour de {self.name} (Ennemi)...")
+            if self.mana > 10 and randint(1, 10) <= 7:
+                self.magical_attack(other)
+            else:
+                self.physical_attack(other)
 
     def physical_attack(self, other):
-            print(f"-> {self.name} donne un coup de bâton !")
-            other.damage_taken(self, self.weapon.damage)
-
+        print(f"-> {self.name} donne un coup de bâton !")
+        other.damage_taken(self, self.weapon.damage)
+    
     def magical_attack(self, other):
-        print("\nQuel sort voulez-vous lancer ?")
-        for index, spell in enumerate(self.spell):
-            print(f"{index + 1}. {spell.name} (Dégâts: {spell.damage}, Mana: {spell.mana_cost})")
-        
-        try:
-            choice = int(input(">>> ")) - 1
-            selected_spell = self.spell[choice]
-            if self.mana >= selected_spell.mana_cost:
-                self.mana -= selected_spell.mana_cost
-                print(f"-> {self.name} incante {selected_spell.name} !")
-                other.damage_taken(self, selected_spell.damage)
-            else:
-                print("Pas assez de mana ! Vous attaquez physiquement.")
+        if self.is_player:
+            print("\nQuel sort voulez-vous lancer ?")
+            for index, spell in enumerate(self.spell):
+                print(f"{index + 1}. {spell.name} (Dégâts: {spell.damage}, Mana: {spell.mana_cost})")
+            try:
+                choix = int(input(">>> ")) - 1
+                selected_spell = self.spell[choix]
+                self._cast_spell(selected_spell, other)
+            except (ValueError, IndexError):
+                print("Action annulée, frappe physique par défaut.")
                 self.physical_attack(other)
-        except (ValueError, IndexError):
-            print("Raté ! Vous attaquez physiquement.")
-            self.physical_attack(other)
+        
+        else:
+            affordable_spells = [s for s in self.spell if s.mana_cost <= self.mana]
+            if affordable_spells:
+                selected_spell = choice(affordable_spells)
+                self._cast_spell(selected_spell, other)
+            else:
+                print(f"{self.name} essaie de lancer un sort mais manque de mana !")
+                self.physical_attack(other)
+
+    def _cast_spell(self, spell, other):
+        """Internal method to avoid repeating code"""
+        self.mana -= spell.mana_cost
+        print(f"-> {self.name} incante {spell.name} !")
+        other.damage_taken(self, spell.damage)

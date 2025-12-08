@@ -58,18 +58,12 @@ class Interface :
         pause(1)
 
     def character_menu_display (self) -> list[str]:
-        
-        # Name choice
         print(fg(177, 0, 191), f'Votre pseudonyme')
         first_character_name = input(" >>>  ")
         pause(2) 
-
-        # Age choice
         print(fg(177, 0, 191), f'Votre âge')
         first_character_age = input(" >>>  ")
         pause(2)
-
-        # class choice
         print(fg(177, 0, 191), f'Attention, votre classe sera utilisé pour le PVP ou l\'histoire. ')
         print(fg(177, 0, 191), f'Votre classe : ', end = " ")
         print(fg(0, 255, 0), f'> Héro [1] ', end = " ")
