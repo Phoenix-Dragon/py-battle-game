@@ -115,10 +115,11 @@ if __name__ == "__main__":
     player = None
     running = True
     game_ui.starting_game_display()
-    story = Story(player)
+
     while running:
         menu_choice = game_ui.initial_menu_display()
         if menu_choice == "1": 
+            clear('cls')
             player = create_player(game_ui)
             wants_to_fight = True
             while wants_to_fight and player.is_alive:
@@ -149,19 +150,20 @@ if __name__ == "__main__":
             input("Appuyez sur [Entrée] pour revenir au menu principal...")
         
         elif menu_choice == "2": 
+            story_mod = Story(player)
             story_menu_choice = game_ui.story_mode_menu_display()
             if story_menu_choice == "1":
-                difficulty_choice = game_ui.difficulty_menu_display()
-            if 'player' not in locals() or player is None:
-                print("Création de votre personnage pour l'histoire...")
-                player = create_player(game_ui)
-            print(f"\nPréparation du mode Histoire en difficulté {difficulty_choice}...")
-            story.start_chapter1()
-            input("Appuyez sur [Entrée] pour revenir au menu principal...")
+                difficulty_choice = game_ui.difficulty_menu_display() 
+                if 'player' not in locals() or player is None:
+                    print("\nCréation de votre personnage pour l'histoire...")
+                    player = create_player(game_ui)
+                story_instance = Story(player) 
+                print(f"\nPréparation du mode Histoire en difficulté {difficulty_choice}...")
+                story_instance.start_chapter1() 
+                input("Appuyez sur [Entrée] pour revenir au menu principal...")
 
         elif menu_choice == "3": 
             print("Au revoir !")
             running = False
 
-#turn color to white,
 print(fg(255, 255, 255), f'')
