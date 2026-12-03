@@ -7,7 +7,7 @@ Il est conçu pour modéliser des personnages, leurs équipements (armes et armu
 
 .📁 Structure des Fichiers
 Le projet est organisé en modules pour séparer clairement les responsabilités :
-
+```
 PY-BATTLE-GAME/
 ├── main.py
 ├── characters/
@@ -27,7 +27,7 @@ PY-BATTLE-GAME/
 │   ├── arena.py
 │ 
 └── README.md 
-
+```
 
 🧩 Classes Principales
 
